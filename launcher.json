@@ -1,0 +1,2150 @@
+{
+  "schemaVersion": 1,
+  "server": {
+    "port": 5099
+  },
+  "ports": {
+    "first": 5020,
+    "last": 65535,
+    "reserved": [
+      9081
+    ]
+  },
+  "apps": [
+    {
+      "id": "MedicalTests",
+      "title": "Медицинские обследования",
+      "project": "src/Clayzor.App.Web.MedicalTests/Clayzor.App.Web.MedicalTests.csproj",
+      "port": 5010,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/",
+      "home": "medicaltests.home",
+      "dependencies": [],
+      "uriBindings": [],
+      "forms": [
+        {
+          "id": "medicaltests.home",
+          "title": "Медицинские исследования",
+          "path": "/"
+        },
+        {
+          "id": "medicaltests.tests",
+          "title": "Медицинские обследования",
+          "path": "/medical-tests"
+        }
+      ]
+    },
+    {
+      "id": "Inventory",
+      "title": "Инвентаризация",
+      "project": "src/Kesco.App.Web.Inventory/Kesco.App.Web.Inventory.csproj",
+      "port": 5020,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/",
+      "home": "inventory.home",
+      "dependencies": [],
+      "uriBindings": [
+        {
+          "key": "URI_user_form",
+          "app": "Users",
+          "path": "/user"
+        },
+        {
+          "key": "URI_model_form",
+          "app": "Inventory",
+          "path": "/Equipment/ModelEquipmentForm"
+        },
+        {
+          "key": "URI_tel_form",
+          "app": "Inventory",
+          "path": "/Telefon/Tel"
+        },
+        {
+          "key": "URI_equipment_form_ins",
+          "app": "Inventory",
+          "path": "/Equipment/EquipmentIns"
+        },
+        {
+          "key": "URI_equipment_form",
+          "app": "Inventory",
+          "path": "/Equipment/EquipmentForm"
+        },
+        {
+          "key": "URI_net_form",
+          "app": "Inventory",
+          "path": "/Net/Net"
+        },
+        {
+          "key": "URI_styles",
+          "app": "Styles",
+          "path": "/styles"
+        },
+        {
+          "key": "URI_user_search",
+          "app": "Users",
+          "path": "/search"
+        },
+        {
+          "key": "URI_location_search",
+          "app": "Locations",
+          "path": "/Locations/Search"
+        }
+      ],
+      "forms": [
+        {
+          "id": "inventory.home",
+          "title": "Инвентаризация",
+          "path": "/",
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код запроса",
+              "description": "Номер запроса в меню инвентаризации",
+              "min": 0
+            },
+            {
+              "key": "modelId",
+              "type": "int",
+              "label": "Модель",
+              "description": "Модель · Оборудование (modelId)",
+              "min": 0
+            },
+            {
+              "key": "hidemenu",
+              "type": "string",
+              "label": "Скрыть меню",
+              "description": "Скрыть меню · Оборудование (hidemenu)"
+            },
+            {
+              "key": "hidetitle",
+              "type": "string",
+              "label": "Скрыть заголовок",
+              "description": "Скрыть заголовок · Оборудование (hidetitle)"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            }
+          ],
+          "presets": [
+            {
+              "id": "equipment",
+              "title": "Оборудование",
+              "values": {
+                "id": 1001
+              }
+            }
+          ]
+        },
+        {
+          "id": "inventory.equipment",
+          "title": "Оборудование",
+          "children": [
+            {
+              "id": "inventory.equipment-card",
+              "title": "Карточка оборудования",
+              "path": "/Equipment/EquipmentForm",
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Карточка оборудования (id)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "inventory.insert",
+              "title": "Ввод оборудования",
+              "path": "/Equipment/EquipmentIns"
+            },
+            {
+              "id": "inventory.models",
+              "title": "Модель оборудования",
+              "path": "/Equipment/ModelEquipmentForm",
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Модель оборудования (id)",
+                  "min": 0
+                },
+                {
+                  "key": "codetype",
+                  "type": "string",
+                  "label": "Тип оборудования",
+                  "description": "Тип оборудования · Модель оборудования (codetype)"
+                },
+                {
+                  "key": "_codetype",
+                  "type": "string",
+                  "label": "Ограничение типа",
+                  "description": "Ограничение типа · Модель оборудования (_codetype)"
+                }
+              ]
+            },
+            {
+              "id": "inventory.types",
+              "title": "Типы оборудования",
+              "path": "/TypeEquipment/TypeEquipmentMenu",
+              "aliases": [
+                "/TypeEquipment/TypeEquipmentMenu.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "sharedType",
+                  "type": "string",
+                  "label": "Общий тип",
+                  "description": "Общий тип · Типы оборудования (sharedType)"
+                }
+              ]
+            },
+            {
+              "id": "inventory.ping",
+              "title": "Проверка доступности устройства",
+              "path": "/Equipment/PingHost",
+              "aliases": [
+                "/Equipment/PingHost.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "host",
+                  "type": "string",
+                  "label": "Имя узла",
+                  "description": "Имя узла · Проверка доступности устройства (host)",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "id": "inventory.network",
+              "title": "Локальная сеть",
+              "path": "/Net/Net",
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Локальная сеть (id)",
+                  "min": 0
+                },
+                {
+                  "key": "parentidp",
+                  "type": "string",
+                  "label": "Родительский объект",
+                  "description": "Родительский объект · Локальная сеть (parentidp)"
+                },
+                {
+                  "key": "parentId",
+                  "type": "int",
+                  "label": "Родитель",
+                  "description": "Родитель · Локальная сеть (parentId)",
+                  "min": 0
+                },
+                {
+                  "key": "parentName",
+                  "type": "string",
+                  "label": "Название родителя",
+                  "description": "Название родителя · Локальная сеть (parentName)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inventory.phones",
+          "title": "Телефония",
+          "children": [
+            {
+              "id": "inventory.phone",
+              "title": "Телефон",
+              "path": "/Telefon/Tel",
+              "aliases": [
+                "/Telefon/Tel.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Телефон (id)",
+                  "min": 0
+                },
+                {
+                  "key": "copyId",
+                  "type": "int",
+                  "label": "Источник копии",
+                  "description": "Источник копии · Телефон (copyId)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "inventory.finder",
+              "title": "Поиск оборудования",
+              "path": "/Default/Finder",
+              "aliases": [
+                "/Default/Finder.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "teltype",
+                  "type": "string",
+                  "label": "Тип телефона",
+                  "description": "Тип телефона · Поиск оборудования (teltype)"
+                },
+                {
+                  "key": "station",
+                  "type": "string",
+                  "label": "Станция",
+                  "description": "Станция · Поиск оборудования (station)"
+                },
+                {
+                  "key": "socket",
+                  "type": "string",
+                  "label": "Розетка",
+                  "description": "Розетка · Поиск оборудования (socket)"
+                },
+                {
+                  "key": "employee",
+                  "type": "string",
+                  "label": "Сотрудник",
+                  "description": "Сотрудник · Поиск оборудования (employee)"
+                },
+                {
+                  "key": "telid",
+                  "type": "string",
+                  "label": "Телефон",
+                  "description": "Телефон · Поиск оборудования (telid)"
+                },
+                {
+                  "key": "return",
+                  "type": "string",
+                  "label": "Режим возврата",
+                  "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+                },
+                {
+                  "key": "exclude",
+                  "type": "string",
+                  "label": "Исключения",
+                  "description": "Исключения · exclude"
+                },
+                {
+                  "key": "q",
+                  "type": "string",
+                  "label": "Строка поиска",
+                  "description": "Строка поиска · q"
+                }
+              ],
+              "selector": "single",
+              "presets": [
+                {
+                  "id": "single",
+                  "title": "Одиночный выбор",
+                  "values": {
+                    "return": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "inventory.find-tel",
+              "title": "Поиск телефонов",
+              "path": "/Default/FinderTel",
+              "aliases": [
+                "/Default/FinderTel.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "fLocation",
+                  "type": "string",
+                  "label": "Фильтр расположения",
+                  "description": "Фильтр расположения · Поиск телефонов (fLocation)"
+                },
+                {
+                  "key": "fEmployee",
+                  "type": "string",
+                  "label": "Фильтр сотрудника",
+                  "description": "Фильтр сотрудника · Поиск телефонов (fEmployee)"
+                },
+                {
+                  "key": "fTypeEquipment",
+                  "type": "string",
+                  "label": "Тип оборудования",
+                  "description": "Тип оборудования · Поиск телефонов (fTypeEquipment)"
+                },
+                {
+                  "key": "fMainNumber",
+                  "type": "string",
+                  "label": "Основной номер",
+                  "description": "Основной номер · Поиск телефонов (fMainNumber)"
+                },
+                {
+                  "key": "fEquipment",
+                  "type": "string",
+                  "label": "Оборудование",
+                  "description": "Оборудование · Поиск телефонов (fEquipment)"
+                },
+                {
+                  "key": "return",
+                  "type": "string",
+                  "label": "Режим возврата",
+                  "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+                },
+                {
+                  "key": "exclude",
+                  "type": "string",
+                  "label": "Исключения",
+                  "description": "Исключения · exclude"
+                },
+                {
+                  "key": "q",
+                  "type": "string",
+                  "label": "Строка поиска",
+                  "description": "Строка поиска · q"
+                }
+              ],
+              "selector": "single",
+              "presets": [
+                {
+                  "id": "single",
+                  "title": "Одиночный выбор",
+                  "values": {
+                    "return": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "inventory.numbers",
+              "title": "Пул номеров",
+              "path": "/Telefon/NumPool",
+              "aliases": [
+                "/Telefon/NumPool.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Пул номеров (id)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "inventory.attribute",
+              "title": "Значение атрибута пула",
+              "path": "/Equipment/PhonePoolAtribute_form",
+              "aliases": [
+                "/Equipment/PhonePoolAtribute_form.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Значение атрибута пула (id)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "inventory.template",
+              "title": "Шаблон телефона",
+              "path": "/Equipment/PhoneTemplateForm",
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Шаблон телефона (id)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "inventory.sim",
+              "title": "Информация о SIM",
+              "path": "/Equipment/SIM_FMTN",
+              "aliases": [
+                "/Equipment/SIM_FMTN.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Информация о SIM (id)",
+                  "min": 0
+                },
+                {
+                  "key": "parentidp",
+                  "type": "string",
+                  "label": "Родительский объект",
+                  "description": "Родительский объект · Информация о SIM (parentidp)"
+                },
+                {
+                  "key": "parentId",
+                  "type": "int",
+                  "label": "Родитель",
+                  "description": "Родитель · Информация о SIM (parentId)",
+                  "min": 0
+                },
+                {
+                  "key": "parentName",
+                  "type": "string",
+                  "label": "Название родителя",
+                  "description": "Название родителя · Информация о SIM (parentName)"
+                }
+              ]
+            },
+            {
+              "id": "inventory.beeline",
+              "title": "Параметры договора Билайн",
+              "path": "/Telefon/BeelineParams",
+              "aliases": [
+                "/Telefon/BeelineParams.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Параметры договора Билайн (id)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "inventory.slbl",
+              "title": "Параметры SL/BL",
+              "path": "/Equipment/SlBl_form",
+              "aliases": [
+                "/Equipment/SlBl_form.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Параметры SL/BL (id)",
+                  "min": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inventory.territories",
+          "title": "Территории",
+          "children": [
+            {
+              "id": "inventory.areas",
+              "title": "Территории и телефонные коды",
+              "path": "/TerritorialEntity/TerritorialEntity_search",
+              "aliases": [
+                "/TerritorialEntity/TerritorialEntity_search.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "rootids",
+                  "type": "ids",
+                  "label": "Корневые узлы",
+                  "description": "Корневые узлы · Территории и телефонные коды (rootids)"
+                },
+                {
+                  "key": "root",
+                  "type": "string",
+                  "label": "Корень",
+                  "description": "Корень · Территории и телефонные коды (root)"
+                },
+                {
+                  "key": "parent",
+                  "type": "string",
+                  "label": "Родитель",
+                  "description": "Родитель · Территории и телефонные коды (parent)"
+                },
+                {
+                  "key": "selectedids",
+                  "type": "ids",
+                  "label": "Предвыбор",
+                  "description": "Предвыбор · Территории и телефонные коды (selectedids)"
+                },
+                {
+                  "key": "return",
+                  "type": "string",
+                  "label": "Режим возврата",
+                  "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+                },
+                {
+                  "key": "CLID",
+                  "type": "int",
+                  "label": "Код клиента",
+                  "description": "Код клиента · CLID"
+                }
+              ],
+              "presets": [
+                {
+                  "id": "single",
+                  "title": "Одиночный выбор",
+                  "values": {
+                    "return": "1"
+                  }
+                },
+                {
+                  "id": "multi",
+                  "title": "Множественный выбор",
+                  "values": {
+                    "return": "2"
+                  }
+                }
+              ],
+              "selector": "both"
+            },
+            {
+              "id": "inventory.area",
+              "title": "Территория",
+              "path": "/TerritorialEntity/TerritorialEntity_form",
+              "aliases": [
+                "/TerritorialEntity/TerritorialEntity_form.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Территория (id)",
+                  "min": 0
+                },
+                {
+                  "key": "parent",
+                  "type": "string",
+                  "label": "Родитель",
+                  "description": "Родитель · Территория (parent)"
+                },
+                {
+                  "key": "DirOU",
+                  "type": "string",
+                  "label": "Направление",
+                  "description": "Направление · Территория (DirOU)"
+                }
+              ]
+            },
+            {
+              "id": "inventory.code",
+              "title": "Телефонный код",
+              "path": "/TerritorialEntity/PhoneCodeEntity_form",
+              "aliases": [
+                "/TerritorialEntity/PhoneCodeEntity_form.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Телефонный код (id)",
+                  "min": 0
+                },
+                {
+                  "key": "areaid",
+                  "type": "int",
+                  "label": "Территория",
+                  "description": "Территория · Телефонный код (areaid)",
+                  "min": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inventory.accounting",
+          "title": "Учёт и отчёты",
+          "children": [
+            {
+              "id": "inventory.duty",
+              "title": "Дежурство инженера",
+              "path": "/Duty/duty_form",
+              "aliases": [
+                "/Duty/duty_form.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Дежурство инженера (id)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "inventory.fact",
+              "title": "Инвентаризация рабочего места",
+              "path": "/Inv/LocationFact",
+              "aliases": [
+                "/Inv/LocationFact.aspx"
+              ]
+            },
+            {
+              "id": "inventory.maintenance",
+              "title": "Регламентные работы",
+              "path": "/Maintenance",
+              "aliases": [
+                "/Maintenance.aspx"
+              ]
+            },
+            {
+              "id": "inventory.changes",
+              "title": "Изменения в БД",
+              "path": "/Reports/Modifications",
+              "aliases": [
+                "/Reports/Modifications.aspx"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inventory.examples",
+          "title": "Тестовые формы",
+          "children": [
+            {
+              "id": "inventory.tree",
+              "title": "Дерево",
+              "path": "/tree-test"
+            },
+            {
+              "id": "inventory.menu",
+              "title": "Меню",
+              "path": "/menu-test"
+            },
+            {
+              "id": "inventory.select",
+              "title": "Выбор значений",
+              "path": "/select-test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Locations",
+      "title": "Расположения и розетки",
+      "project": "src/Kesco.App.Web.Locations/Kesco.App.Web.Locations.csproj",
+      "port": 5021,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/Search",
+      "home": "locations.home",
+      "dependencies": [],
+      "uriBindings": [
+        {
+          "key": "URI_inventory",
+          "app": "Inventory",
+          "path": "/"
+        },
+        {
+          "key": "URI_location_search",
+          "app": "Locations",
+          "path": "/Locations/Search"
+        },
+        {
+          "key": "URI_user_form",
+          "app": "Users",
+          "path": "/user"
+        },
+        {
+          "key": "URI_tel_form",
+          "app": "Inventory",
+          "path": "/Telefon/Tel"
+        },
+        {
+          "key": "URI_equipment_form",
+          "app": "Inventory",
+          "path": "/Equipment/EquipmentForm"
+        },
+        {
+          "key": "URI_net_form",
+          "app": "Inventory",
+          "path": "/Net/Net"
+        },
+        {
+          "key": "URI_styles",
+          "app": "Styles",
+          "path": "/styles"
+        },
+        {
+          "key": "URI_area_search_tree",
+          "app": "Inventory",
+          "path": "/TerritorialEntity/TerritorialEntity_search"
+        },
+        {
+          "key": "URI_inventory_rpt_modifications",
+          "app": "Inventory",
+          "path": "/Reports/Modifications"
+        },
+        {
+          "key": "URI_inventory_fact",
+          "app": "Inventory",
+          "path": "/Inv/LocationFact"
+        },
+        {
+          "key": "URI_equipment_finder",
+          "app": "Inventory",
+          "path": "/Default/Finder"
+        },
+        {
+          "key": "URI_tel_finder",
+          "app": "Inventory",
+          "path": "/Default/FinderTel"
+        },
+        {
+          "key": "URI_tel_numpool",
+          "app": "Inventory",
+          "path": "/Telefon/NumPool"
+        },
+        {
+          "key": "URI_inventory_beeline_params",
+          "app": "Inventory",
+          "path": "/Telefon/BeelineParams"
+        },
+        {
+          "key": "URI_equipment_type",
+          "app": "Inventory",
+          "path": "/TypeEquipment/TypeEquipmentMenu"
+        },
+        {
+          "key": "URI_maintenance",
+          "app": "Inventory",
+          "path": "/Maintenance"
+        },
+        {
+          "key": "URI_duty_form",
+          "app": "Inventory",
+          "path": "/Duty/duty_form"
+        }
+      ],
+      "forms": [
+        {
+          "id": "locations.home",
+          "title": "Расположения и розетки",
+          "path": "/Search",
+          "aliases": [
+            "/Search.aspx",
+            "/Locations/Search",
+            "/Locations/Search.aspx",
+            "/"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Расположения и розетки (id)",
+              "min": 0
+            },
+            {
+              "key": "idloc",
+              "type": "int",
+              "label": "Расположение",
+              "description": "Расположение · Расположения и розетки (idloc)",
+              "min": 0
+            },
+            {
+              "key": "socket",
+              "type": "string",
+              "label": "Розетка",
+              "description": "Розетка · Расположения и розетки (socket)"
+            },
+            {
+              "key": "CLID",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            },
+            {
+              "key": "workplace",
+              "type": "string",
+              "label": "Рабочее место",
+              "description": "Рабочее место · Расположения и розетки (workplace)"
+            },
+            {
+              "key": "code",
+              "type": "string",
+              "label": "Фильтр по коду",
+              "description": "Фильтр по коду · code"
+            },
+            {
+              "key": "search",
+              "type": "string",
+              "label": "Фильтр по названию",
+              "description": "Фильтр по названию · search"
+            }
+          ],
+          "presets": [
+            {
+              "id": "single",
+              "title": "Одиночный выбор",
+              "values": {
+                "return": "1"
+              }
+            }
+          ],
+          "selector": "single"
+        },
+        {
+          "id": "locations.location",
+          "title": "Карточка расположения",
+          "path": "/LocationForm",
+          "aliases": [
+            "/LocationForm.aspx",
+            "/Locations/LocationForm",
+            "/Locations/LocationForm.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Карточка расположения (id)",
+              "min": 0
+            },
+            {
+              "key": "parentid",
+              "type": "int",
+              "label": "Родитель",
+              "description": "Родитель · Карточка расположения (parentid)",
+              "min": 0
+            },
+            {
+              "key": "idpp",
+              "type": "string",
+              "label": "Подразделение",
+              "description": "Подразделение · Карточка расположения (idpp)"
+            },
+            {
+              "key": "treeviewid",
+              "type": "string",
+              "label": "Дерево",
+              "description": "Дерево · Карточка расположения (treeviewid)"
+            }
+          ]
+        },
+        {
+          "id": "locations.socket",
+          "title": "Розетка",
+          "path": "/SocketForm",
+          "aliases": [
+            "/SocketForm.aspx",
+            "/Locations/SocketForm",
+            "/Locations/SocketForm.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Розетка (id)",
+              "min": 0
+            },
+            {
+              "key": "locationid",
+              "type": "int",
+              "label": "Расположение",
+              "description": "Расположение · Розетка (locationid)",
+              "min": 0
+            },
+            {
+              "key": "gridid",
+              "type": "string",
+              "label": "Таблица",
+              "description": "Таблица · Розетка (gridid)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Users",
+      "title": "Сотрудники",
+      "project": "src/Kesco.App.Web.Users/Kesco.App.Web.Users.csproj",
+      "port": 5022,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/search",
+      "home": "users.home",
+      "dependencies": [],
+      "uriBindings": [],
+      "forms": [
+        {
+          "id": "users.home",
+          "title": "Поиск сотрудников",
+          "path": "/search",
+          "aliases": [
+            "/Search.aspx",
+            "/"
+          ],
+          "parameters": [
+            {
+              "key": "search",
+              "type": "string",
+              "label": "Строка поиска",
+              "description": "Начальное значение поиска"
+            },
+            {
+              "key": "userstate",
+              "type": "int",
+              "label": "Порог состояния",
+              "description": "3 — состояния сотрудников 0, 1 и 2",
+              "min": 0
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            },
+            {
+              "key": "selectedid",
+              "type": "ids",
+              "label": "Предвыбор",
+              "description": "Предвыбор · Поиск сотрудников (selectedid)"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            },
+            {
+              "key": "returnFormat",
+              "type": "enum",
+              "label": "Формат ответа",
+              "description": "items — массив с кодом и названием. Снимите отметку для старого формата.",
+              "options": [
+                "items"
+              ]
+            }
+          ],
+          "presets": [
+            {
+              "id": "pick1",
+              "title": "Одиночный выбор",
+              "values": {
+                "return": "1",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "pick2",
+              "title": "Множественный выбор",
+              "values": {
+                "return": "2",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "active",
+              "title": "Состояния 0–2",
+              "values": {
+                "userstate": 3
+              }
+            }
+          ],
+          "selector": "both"
+        },
+        {
+          "id": "users.employee",
+          "title": "Карточка сотрудника",
+          "path": "/user",
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Карточка сотрудника (id)",
+              "min": 0,
+              "required": true
+            }
+          ],
+          "presets": [
+            {
+              "id": "example",
+              "title": "Сотрудник № 4",
+              "values": {
+                "id": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "users.fields",
+          "title": "Дополнительные сведения",
+          "path": "/userExtFields",
+          "aliases": [
+            "/userExtFields.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "Id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Дополнительные сведения (Id)",
+              "min": 0,
+              "required": true
+            },
+            {
+              "key": "ReturnId",
+              "type": "string",
+              "label": "Возврат",
+              "description": "Возврат · Дополнительные сведения (ReturnId)"
+            }
+          ]
+        },
+        {
+          "id": "users.substitute",
+          "title": "Замещение сотрудника",
+          "path": "/userFilling",
+          "aliases": [
+            "/userFilling.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "Id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Замещение сотрудника (Id)",
+              "min": 0
+            },
+            {
+              "key": "Uid",
+              "type": "int",
+              "label": "Сотрудник",
+              "description": "Сотрудник · Замещение сотрудника (Uid)",
+              "min": 0
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            }
+          ]
+        },
+        {
+          "id": "users.workplace",
+          "title": "Рабочее место",
+          "path": "/Location",
+          "aliases": [
+            "/Location.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "Id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Рабочее место (Id)",
+              "min": 0
+            },
+            {
+              "key": "IdLoc",
+              "type": "int",
+              "label": "Расположение",
+              "description": "Расположение · Рабочее место (IdLoc)",
+              "min": 0
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            }
+          ]
+        },
+        {
+          "id": "users.photo",
+          "title": "Фотографии",
+          "children": [
+            {
+              "id": "users.photos",
+              "title": "Фотографии сотрудника",
+              "path": "/photos",
+              "aliases": [
+                "/photos.aspx"
+              ],
+              "parameters": [
+                {
+                  "key": "Id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Фотографии сотрудника (Id)",
+                  "min": 0,
+                  "required": true
+                },
+                {
+                  "key": "PhId",
+                  "type": "int",
+                  "label": "Фотография",
+                  "description": "Фотография · Фотографии сотрудника (PhId)",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "id": "users.addphoto",
+              "title": "Добавление фотографии",
+              "path": "/addPhoto.aspx",
+              "parameters": [
+                {
+                  "key": "uId",
+                  "type": "int",
+                  "label": "Сотрудник",
+                  "description": "Сотрудник · Добавление фотографии (uId)",
+                  "min": 0,
+                  "required": true
+                }
+              ]
+            },
+            {
+              "id": "users.photo-list",
+              "title": "Фотографии сотрудников",
+              "path": "/photoList",
+              "aliases": [
+                "/photoList.aspx"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Resources",
+      "title": "Справочник ресурсов",
+      "project": "src/Kesco.App.Web.Resources/Kesco.App.Web.Resources.csproj",
+      "port": 5023,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/Search.aspx",
+      "home": "resources.home",
+      "dependencies": [],
+      "uriBindings": [],
+      "forms": [
+        {
+          "id": "resources.home",
+          "title": "Справочник ресурсов",
+          "path": "/Search.aspx",
+          "aliases": [
+            "/",
+            "/Search"
+          ],
+          "parameters": [
+            {
+              "key": "search",
+              "type": "string",
+              "label": "Строка поиска",
+              "description": "Начальное значение поиска"
+            },
+            {
+              "key": "resID",
+              "type": "int",
+              "label": "Выбранный ресурс",
+              "description": "Выбранный ресурс · Справочник ресурсов (resID)",
+              "min": 0
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            },
+            {
+              "key": "ResourceHowSearch",
+              "type": "string",
+              "label": "Способ поиска",
+              "description": "Способ поиска · Справочник ресурсов (ResourceHowSearch)"
+            },
+            {
+              "key": "ResourceRoot",
+              "type": "ids",
+              "label": "Корни справочника",
+              "description": "Корни справочника · Справочник ресурсов (ResourceRoot)"
+            },
+            {
+              "key": "Parent",
+              "type": "string",
+              "label": "Родитель",
+              "description": "Родитель · Справочник ресурсов (Parent)"
+            },
+            {
+              "key": "orgList",
+              "type": "ids",
+              "label": "Организации",
+              "description": "Организации · Справочник ресурсов (orgList)"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            },
+            {
+              "key": "_resourceRoot",
+              "type": "ids",
+              "label": "Ограничение корней",
+              "description": "Ограничение корней · _resourceRoot"
+            },
+            {
+              "key": "_orgList",
+              "type": "ids",
+              "label": "Ограничение организаций",
+              "description": "Ограничение организаций · _orgList"
+            }
+          ],
+          "presets": [
+            {
+              "id": "single",
+              "title": "Одиночный выбор",
+              "values": {
+                "return": "1"
+              }
+            }
+          ],
+          "selector": "single"
+        },
+        {
+          "id": "resources.card",
+          "title": "Карточка ресурса",
+          "path": "/Resource.aspx",
+          "aliases": [
+            "/Resource"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Карточка ресурса (id)",
+              "min": 0
+            },
+            {
+              "key": "new",
+              "type": "string",
+              "label": "Создание",
+              "description": "Создание · Карточка ресурса (new)"
+            },
+            {
+              "key": "parentId",
+              "type": "int",
+              "label": "Родитель",
+              "description": "Родитель · Карточка ресурса (parentId)",
+              "min": 0
+            },
+            {
+              "key": "copyID",
+              "type": "int",
+              "label": "Источник копии",
+              "description": "Источник копии · Карточка ресурса (copyID)",
+              "min": 0
+            },
+            {
+              "key": "text",
+              "type": "string",
+              "label": "Начальный текст",
+              "description": "Начальный текст · Карточка ресурса (text)"
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            },
+            {
+              "key": "ResourceRoot",
+              "type": "ids",
+              "label": "Корни справочника",
+              "description": "Корни справочника · Карточка ресурса (ResourceRoot)"
+            },
+            {
+              "key": "orgList",
+              "type": "ids",
+              "label": "Организации",
+              "description": "Организации · Карточка ресурса (orgList)"
+            },
+            {
+              "key": "Parent",
+              "type": "string",
+              "label": "Родитель",
+              "description": "Родитель · Parent"
+            },
+            {
+              "key": "_resourceRoot",
+              "type": "ids",
+              "label": "Ограничение корней",
+              "description": "Ограничение корней · _resourceRoot"
+            },
+            {
+              "key": "_orgList",
+              "type": "ids",
+              "label": "Ограничение организаций",
+              "description": "Ограничение организаций · _orgList"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Создание",
+              "values": {
+                "new": "1"
+              }
+            },
+            {
+              "id": "example",
+              "title": "Открыть ресурс № 220",
+              "values": {
+                "id": 220
+              }
+            },
+            {
+              "id": "copy",
+              "title": "Копирование",
+              "values": {
+                "copyID": 220
+              }
+            },
+            {
+              "id": "child",
+              "title": "Дочерний ресурс",
+              "values": {
+                "parentId": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "resources.org",
+          "title": "Использование ресурса",
+          "path": "/ResOrgList.aspx",
+          "aliases": [
+            "/ResOrgList"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Использование ресурса (id)",
+              "min": 0,
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "resources.rights",
+          "title": "Права на ресурс",
+          "path": "/ResUserList.aspx",
+          "aliases": [
+            "/ResUserList"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код",
+              "description": "Код · Права на ресурс (id)",
+              "min": 0,
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Persons",
+      "title": "Лица",
+      "project": "src/Kesco.App.Web.Persons/Kesco.App.Web.Persons.csproj",
+      "port": 5024,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/search",
+      "home": "persons.home",
+      "dependencies": [],
+      "uriBindings": [
+        {
+          "key": "URI_user_search",
+          "app": "Users",
+          "path": "/search"
+        },
+        {
+          "key": "URI_theme_search",
+          "app": "Themes",
+          "path": "/search"
+        }
+      ],
+      "forms": [
+        {
+          "id": "persons.home",
+          "title": "Поиск лиц",
+          "path": "/Search",
+          "aliases": [
+            "/",
+            "/Search.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "Search",
+              "type": "string",
+              "label": "Строка поиска",
+              "description": "Начальное значение поиска"
+            },
+            {
+              "key": "ids",
+              "type": "ids",
+              "label": "Список кодов",
+              "description": "Список кодов · Поиск лиц (ids)"
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            },
+            {
+              "key": "sectionId",
+              "type": "int",
+              "label": "Раздел",
+              "description": "Раздел · Поиск лиц (sectionId)",
+              "min": 0
+            },
+            {
+              "key": "title",
+              "type": "string",
+              "label": "Заголовок",
+              "description": "Заголовок · Поиск лиц (title)"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            },
+            {
+              "key": "PersonWhereSearch",
+              "type": "int",
+              "label": "Где искать",
+              "description": "Где искать · PersonWhereSearch"
+            },
+            {
+              "key": "PersonHowSearch",
+              "type": "int",
+              "label": "Способ поиска",
+              "description": "Способ поиска · PersonHowSearch"
+            },
+            {
+              "key": "PersonType",
+              "type": "int",
+              "label": "Тип лица",
+              "description": "Тип лица · PersonType"
+            },
+            {
+              "key": "PersonCheck",
+              "type": "int",
+              "label": "Достоверность",
+              "description": "Достоверность · PersonCheck"
+            },
+            {
+              "key": "PersonBProject",
+              "type": "int",
+              "label": "Бизнес-проект",
+              "description": "Бизнес-проект · PersonBProject"
+            },
+            {
+              "key": "PersonSubBProject",
+              "type": "int",
+              "label": "Включая подпроекты",
+              "description": "Включая подпроекты · PersonSubBProject"
+            },
+            {
+              "key": "PersonAllBProject",
+              "type": "int",
+              "label": "Все проекты",
+              "description": "Все проекты · PersonAllBProject"
+            },
+            {
+              "key": "PersonOPForma",
+              "type": "int",
+              "label": "Организационно-правовая форма",
+              "description": "Организационно-правовая форма · PersonOPForma"
+            },
+            {
+              "key": "PersonArea",
+              "type": "int",
+              "label": "Территория",
+              "description": "Территория · PersonArea"
+            },
+            {
+              "key": "PersonTUnion",
+              "type": "int",
+              "label": "Таможенный союз",
+              "description": "Таможенный союз · PersonTUnion"
+            },
+            {
+              "key": "PersonLink",
+              "type": "int",
+              "label": "Связанное лицо",
+              "description": "Связанное лицо · PersonLink"
+            },
+            {
+              "key": "PersonLinkType",
+              "type": "int",
+              "label": "Тип связи",
+              "description": "Тип связи · PersonLinkType"
+            },
+            {
+              "key": "PersonForSend",
+              "type": "int",
+              "label": "Для отправки",
+              "description": "Для отправки · PersonForSend"
+            },
+            {
+              "key": "PersonAdvSearch",
+              "type": "int",
+              "label": "Расширенный поиск",
+              "description": "Расширенный поиск · PersonAdvSearch"
+            },
+            {
+              "key": "PersonEmployee",
+              "type": "int",
+              "label": "Сотрудник",
+              "description": "Сотрудник · PersonEmployee"
+            },
+            {
+              "key": "PersonSubThemes",
+              "type": "int",
+              "label": "Включая подтемы",
+              "description": "Включая подтемы · PersonSubThemes"
+            },
+            {
+              "key": "PersonThemes",
+              "type": "ids",
+              "label": "Темы лиц",
+              "description": "Темы лиц · PersonThemes"
+            },
+            {
+              "key": "PersonUsers",
+              "type": "ids",
+              "label": "Ответственные сотрудники",
+              "description": "Ответственные сотрудники · PersonUsers"
+            },
+            {
+              "key": "PersonValidAt",
+              "type": "string",
+              "label": "Дата актуальности",
+              "description": "Дата актуальности · PersonValidAt"
+            },
+            {
+              "key": "PersonValidAtTicks",
+              "type": "string",
+              "label": "Дата в тиках",
+              "description": "Число тиков с 01.01.1970, приоритет над датой"
+            }
+          ],
+          "presets": [
+            {
+              "id": "single",
+              "title": "Одиночный выбор",
+              "values": {
+                "return": "1"
+              }
+            },
+            {
+              "id": "themes",
+              "title": "По темам с подтемами",
+              "values": {
+                "PersonThemes": [
+                  27
+                ],
+                "PersonSubThemes": 1
+              }
+            }
+          ],
+          "selector": "single"
+        }
+      ]
+    },
+    {
+      "id": "Themes",
+      "title": "Справочник типов лиц",
+      "project": "src/Kesco.App.Web.Themes/Kesco.App.Web.Themes.csproj",
+      "port": 5025,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/Search",
+      "home": "themes.search",
+      "dependencies": [],
+      "uriBindings": [
+        {
+          "key": "URI_user_search",
+          "app": "Users",
+          "path": "/search"
+        }
+      ],
+      "forms": [
+        {
+          "id": "themes.search",
+          "title": "Справочник тем",
+          "path": "/Search",
+          "aliases": [
+            "/",
+            "/search.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "search",
+              "type": "string",
+              "label": "Строка поиска",
+              "description": "Начальное значение поиска"
+            },
+            {
+              "key": "catid",
+              "type": "int",
+              "label": "Каталог",
+              "description": "Каталог · Справочник тем (catid)",
+              "min": 0
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            },
+            {
+              "key": "selectedid",
+              "type": "ids",
+              "label": "Предвыбор",
+              "description": "Предвыбор · Справочник тем (selectedid)"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            },
+            {
+              "key": "returnFormat",
+              "type": "enum",
+              "label": "Формат ответа",
+              "description": "items — массив с кодом и названием. Снимите отметку для старого формата.",
+              "options": [
+                "items"
+              ]
+            },
+            {
+              "key": "editCat",
+              "type": "string",
+              "label": "Состав каталога",
+              "description": "Для изменения состава укажите 1, catid и return=3"
+            },
+            {
+              "key": "ThemeTreeTemplate",
+              "type": "string",
+              "label": "Раскрытие дерева",
+              "description": "Раскрытие дерева · ThemeTreeTemplate"
+            },
+            {
+              "key": "_ThemeTreeTemplate",
+              "type": "string",
+              "label": "Запасное раскрытие дерева",
+              "description": "Запасное раскрытие дерева · _ThemeTreeTemplate"
+            },
+            {
+              "key": "themesrchmode",
+              "type": "string",
+              "label": "Прямые назначения",
+              "description": "Прямые назначения · themesrchmode"
+            },
+            {
+              "key": "uid",
+              "type": "int",
+              "label": "Код получателя прав",
+              "description": "Код получателя прав · uid"
+            },
+            {
+              "key": "add",
+              "type": "string",
+              "label": "Режим добавления",
+              "description": "Режим добавления · add"
+            },
+            {
+              "key": "pID",
+              "type": "string",
+              "label": "Код запроса",
+              "description": "Код запроса · pID"
+            },
+            {
+              "key": "pText",
+              "type": "string",
+              "label": "Текст запроса",
+              "description": "Текст запроса · pText"
+            }
+          ],
+          "presets": [
+            {
+              "id": "pick1",
+              "title": "Одиночный выбор",
+              "values": {
+                "return": "1",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "pick2",
+              "title": "Множественный выбор",
+              "values": {
+                "return": "2",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "edit",
+              "title": "Состав каталога",
+              "values": {
+                "catid": 1,
+                "editCat": "1",
+                "return": "3"
+              }
+            }
+          ],
+          "selector": "both"
+        },
+        {
+          "id": "themes.catalogs",
+          "title": "Выбор каталога",
+          "path": "/ListCatalogs.aspx",
+          "aliases": [
+            "/ListCatalogs"
+          ],
+          "parameters": [
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            },
+            {
+              "key": "returnFormat",
+              "type": "enum",
+              "label": "Формат ответа",
+              "description": "items — массив с кодом и названием. Снимите отметку для старого формата.",
+              "options": [
+                "items"
+              ]
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            }
+          ],
+          "presets": [
+            {
+              "id": "pick1",
+              "title": "Одиночный выбор",
+              "values": {
+                "return": "1",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "pick2",
+              "title": "Множественный выбор",
+              "values": {
+                "return": "2",
+                "returnFormat": "items"
+              }
+            }
+          ],
+          "selector": "both"
+        },
+        {
+          "id": "themes.types",
+          "title": "Типы лиц",
+          "path": "/ListTypes.aspx",
+          "aliases": [
+            "/ListTypes"
+          ],
+          "parameters": [
+            {
+              "key": "catid",
+              "type": "int",
+              "label": "Каталог",
+              "description": "Каталог · Типы лиц (catid)",
+              "min": 0
+            },
+            {
+              "key": "ids",
+              "type": "ids",
+              "label": "Список кодов",
+              "description": "Список кодов · Типы лиц (ids)"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+            },
+            {
+              "key": "returnFormat",
+              "type": "enum",
+              "label": "Формат ответа",
+              "description": "items — массив с кодом и названием. Снимите отметку для старого формата.",
+              "options": [
+                "items"
+              ]
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст настроек вызывающего приложения",
+              "min": 0
+            }
+          ],
+          "presets": [
+            {
+              "id": "pick1",
+              "title": "Одиночный выбор",
+              "values": {
+                "return": "1",
+                "returnFormat": "items",
+                "catid": 1
+              }
+            },
+            {
+              "id": "pick2",
+              "title": "Множественный выбор",
+              "values": {
+                "return": "2",
+                "returnFormat": "items",
+                "catid": 1
+              }
+            }
+          ],
+          "selector": "both"
+        },
+        {
+          "id": "themes.composition",
+          "title": "Состав каталогов",
+          "children": [
+            {
+              "id": "themes.catalog",
+              "title": "Темы каталога",
+              "path": "/catalog.aspx",
+              "aliases": [
+                "/catalog"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Темы каталога (id)",
+                  "min": 0
+                }
+              ],
+              "presets": [
+                {
+                  "id": "example",
+                  "title": "Каталог № 1",
+                  "values": {
+                    "id": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "themes.theme",
+              "title": "Каталоги темы",
+              "path": "/theme.aspx",
+              "aliases": [
+                "/theme"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "type": "int",
+                  "label": "Код",
+                  "description": "Код · Каталоги темы (id)",
+                  "min": 0
+                }
+              ],
+              "presets": [
+                {
+                  "id": "example",
+                  "title": "Тема № 27",
+                  "values": {
+                    "id": 27
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "themes.rights",
+          "title": "Права",
+          "children": [
+            {
+              "id": "themes.assignments",
+              "title": "Назначения",
+              "path": "/filter.aspx",
+              "aliases": [
+                "/filter"
+              ],
+              "parameters": [
+                {
+                  "key": "cat",
+                  "type": "int",
+                  "label": "Каталог",
+                  "description": "0 — все каталоги. Без параметра фильтр отсутствует.",
+                  "min": 0
+                },
+                {
+                  "key": "th",
+                  "type": "int",
+                  "label": "Тема",
+                  "description": "0 — все темы. Без параметра фильтр отсутствует.",
+                  "min": 0
+                },
+                {
+                  "key": "clid",
+                  "type": "int",
+                  "label": "Код клиента",
+                  "description": "Контекст настроек вызывающего приложения",
+                  "min": 0
+                }
+              ],
+              "presets": [
+                {
+                  "id": "by-catalog",
+                  "title": "По каталогу",
+                  "values": {
+                    "cat": 1
+                  }
+                },
+                {
+                  "id": "pair",
+                  "title": "Каталог и тема",
+                  "values": {
+                    "cat": 1,
+                    "th": 27
+                  }
+                },
+                {
+                  "id": "by-theme",
+                  "title": "По теме",
+                  "values": {
+                    "th": 27
+                  }
+                }
+              ]
+            },
+            {
+              "id": "themes.grant",
+              "title": "Выдача права",
+              "path": "/add.aspx",
+              "aliases": [
+                "/add"
+              ],
+              "parameters": [
+                {
+                  "key": "uid",
+                  "type": "int",
+                  "label": "Сотрудник",
+                  "description": "Сотрудник · Выдача права (uid)",
+                  "min": 0
+                },
+                {
+                  "key": "catid",
+                  "type": "int",
+                  "label": "Каталог",
+                  "description": "Каталог · Выдача права (catid)",
+                  "min": 0
+                },
+                {
+                  "key": "thid",
+                  "type": "int",
+                  "label": "Тема",
+                  "description": "Тема · Выдача права (thid)",
+                  "min": 0
+                }
+              ],
+              "presets": [
+                {
+                  "id": "pair",
+                  "title": "Задать каталог и тему",
+                  "values": {
+                    "catid": 1,
+                    "thid": 27
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Styles",
+      "title": "Общие стили",
+      "project": "src/Clayzor.App.Web.Styles/Clayzor.App.Web.Styles.csproj",
+      "port": 5040,
+      "configuration": "Debug",
+      "readyPath": "/",
+      "dependencies": [],
+      "uriBindings": [],
+      "forms": []
+    }
+  ],
+  "groups": [
+    {
+      "id": "people",
+      "title": "Лица и типы",
+      "apps": [
+        "Users",
+        "Themes",
+        "Persons"
+      ]
+    },
+    {
+      "id": "equipment",
+      "title": "Учёт оборудования",
+      "apps": [
+        "Styles",
+        "Users",
+        "Locations",
+        "Inventory"
+      ]
+    }
+  ]
+}

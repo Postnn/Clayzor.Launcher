@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/mark.svg"><title>Clayzor Launcher</title><link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#3265ee"/><path d="M19 6 8 12v12l11 6 9-5v-6l-9 5-6-3v-6l6-3 9 5v-6z" fill="white"/></svg><strong>Clayzor</strong><span>Launcher</span></div>
+ <div class="top-tools"><span id="summary"></span><button id="groups" data-icon="layers">Группы</button><button id="settings" title="Настройки и реестр" data-icon="settings"></button><button id="theme" title="Переключить тему" data-icon="moon"></button></div>
+</header>
+<div id="alert" role="alert" hidden></div>
+<main>
+ <aside>
+  <div class="find"><span data-icon="search"></span><input id="find" placeholder="Поиск форм и приложений" aria-label="Поиск форм и приложений" type="search" autofocus></div>
+  <div class="filters"><select id="filter" aria-label="Состояние"><option value="">Все приложения</option><option value="live">Запущенные</option><option value="off">Остановленные</option><option value="problem">Требуют внимания</option><option value="fav">Избранное</option><option value="recent">Недавние</option></select><button data-icon="fold" id="fold" title="Свернуть все"></button></div>
+  <nav id="tree" aria-label="Приложения и формы"></nav>
+  <div class="aside-foot"><button id="edit" data-icon="edit">Редактор реестра</button><button id="refresh" title="Обновить конфигурацию" data-icon="refresh"></button></div>
+ </aside>
+ <div id="divider" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Ширина дерева"></div>
+ <article>
+  <div class="line project"><div id="crumb"></div><div class="actions"><button id="folder" data-icon="folder">Папка</button><button id="ide" data-icon="open">Проект в IDE</button></div></div>
+  <div class="heading"><h1 id="title"></h1><button id="star" data-icon="star" title="Добавить в избранное"></button><span id="state" class="pill"></span></div>
+  <section id="process">
+    <div class="bar"><label>Порт<input id="port" type="number" min="1" max="65535"></label>
+    <label>Сборка<select id="config"><option>Debug</option><option>Release</option></select></label>
+    <label class="inline"><input type="checkbox" id="build" checked>Пересобрать</label>
+    <div class="actions"><button id="start" data-icon="play">Запустить</button><button id="restart" data-icon="refresh">Перезапустить</button><button id="stop" data-icon="stop">Остановить</button><button id="externalStop" hidden>Запросить остановку</button><button id="cancel" hidden>Прервать</button></div></div>
+    <div id="details"></div><div id="related" hidden></div>
+  </section>
+  <section id="formArea">
+    <div class="section-top"><h2>Параметры формы</h2><select id="preset" aria-label="Сценарий"></select><button id="reset" data-icon="reset" title="Сбросить параметры"></button></div>
+    <div id="fields"></div>
+    <div class="link"><code id="link"></code><button id="copy" data-icon="copy" title="Копировать URL"></button></div>
+    <div class="line"><span id="hint"></span><button id="open" class="primary" data-icon="open">Открыть форму</button></div>
+  </section>
+  <section id="returns" hidden>
+    <div class="section-top"><h2>Проверка выбора</h2><label class="inline"><input id="dropAck" type="checkbox">Пропустить первый ACK</label><button id="clearResponses">Очистить</button></div>
+    <div id="receipts" class="muted" aria-live="polite"></div>
+  </section>
+  <section class="console">
+   <div class="section-top"><h2>Журнал</h2><div class="tabs"><button id="runLog">Запуск</button><button id="buildLog">Сборка</button><button id="diagnose">Диагностика</button></div><button id="copyLog" title="Копировать журнал" data-icon="copy"></button></div>
+   <pre id="log" tabindex="0"></pre>
+  </section>
+ </article>
+</main>
+<footer><span id="connection">Подключение…</span><span id="info"></span></footer>
+<dialog id="dialog"><div class="section-top"><h2 id="modalTitle"></h2><button data-icon="close" id="dismiss" title="Закрыть"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,6 @@
+artifacts/candidate-*.exe
+src/*.exe
+*.log
+*.tmp
+*.test
+*.out
