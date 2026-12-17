@@ -272,6 +272,9 @@ func cli(root, exe string, args []string) error {
 		}
 		for _, s := range rows {
 			fmt.Printf("%-16s %-12s порт %d, активный %d, PID %d %s\n", s.ID, s.State, s.Port, s.Actual, s.PID, s.Note)
+			for _, i := range s.Instances {
+				fmt.Printf("  %s · %d · PID %d · %s\n", i.Source, i.Port, i.PID, i.Directory)
+			}
 		}
 	case "list":
 		var rows []App

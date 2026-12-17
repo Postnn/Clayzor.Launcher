@@ -103,7 +103,7 @@ function select(id,remember=true){
  $('star').title=favorites.has(selected)?'Убрать из избранного':'Добавить в избранное';
  $('star').setAttribute('aria-label',$('star').title);
  if(!app)return;
- if(!settings.has(app.id))settings.set(app.id,{port:app.port,config:app.configuration||'Debug',build:true});
+ if(!settings.has(app.id))settings.set(app.id,{port:stateOf(app).actual||app.port,config:app.configuration||'Debug',build:true});
  const opt=settings.get(app.id);
  $('port').value=opt.port;$('config').value=opt.config;$('build').checked=opt.build;
  $('preset').replaceChildren(new Option('Свои значения',''),...(form?.presets||[]).map(x=>new Option(x.title,x.id)));
@@ -184,11 +184,24 @@ $('clearResponses').onclick=()=>{$('receipts').querySelectorAll('[data-closed]')
 function showState(){
  $('summary').textContent='Запущено '+states.filter(live).length+' из '+(config?.apps.length||0);
  if(!app)return
- const s=stateOf(app),active=s.busy||busy.has(app.id),code=active?'busy':s.state;
+ const primary=stateOf(app),opt=settings.get(app.id);
+ const alt=primary.instances?.find(i=>i.port===opt?.port);
+ const s=alt?{...primary,actual:alt.port,pid:alt.pid,started:alt.started,owned:false,state:'external',source:alt.source,configuration:null,freshness:'unknown'}:primary;
+ const active=s.busy||busy.has(app.id),code=active?'busy':s.state;
  $('state').replaceChildren(el('span','dot '+code),document.createTextNode(labels[code]));
  const info=['Порт в реестре '+app.port,s.actual?'Слушает '+s.actual:'',s.pid?'PID '+s.pid:'',s.started?'С '+new Date(s.started).toLocaleTimeString('ru'):'',s.configuration,{unknown:'Версия неизвестна',current:'Сборка актуальна',stale:'Есть изменения'}[s.freshness],s.note];
  updateHint();
  $('details').textContent=info.filter(Boolean).join('   ·   ');
+ const panel=$('instances'),links=[...(primary.instances||[])];
+ if(primary.owned&&links.length)links.unshift({port:primary.actual,pid:primary.pid,source:'own',directory:app.project});
+ panel.hidden=links.length===0;
+ panel.replaceChildren(...links.map(i=>{
+  const label={project:'Локальный проект',worktree:'Другая рабочая копия',output:'Внешняя сборка',own:'Запущено Launcher'}[i.source];
+  const b=button(label+' · '+i.port+' · PID '+i.pid+' · '+i.directory,()=>{
+   opt.port=i.port;opt.manual=true;$('port').value=i.port;preview()
+  },i.port===Number($('port').value)?'active':'');
+  b.title=i.directory;return b
+ }));
  const deps=new Set(app.dependencies||[]);
  const related=[...new Set([...deps,...(app.uriBindings||[]).map(b=>b.app)])].filter(k=>k!==app.id&&!live(stateOf({id:k})));
  const box=$('related');box.hidden=!related.length;box.replaceChildren();
@@ -206,7 +219,7 @@ function showState(){
  $('start').disabled=!!(active||invalid||live(s)||['missing','occupied'].includes(s.state));
  $('stop').disabled=$('restart').disabled=!!(active||invalid||!s.owned);
  $('cancel').hidden=!active;
- $('externalStop').hidden=!!active||s.state!=='external'||!s.actual;
+ $('externalStop').hidden=!!active||s.state!=='external'||!s.actual||s.source!=='project'||s.actual!==app.port;
  $('externalStop').title='Только с отдельным подтверждением владельца Windows';
  $('stop').hidden=!$('externalStop').hidden;
  $('open').disabled=!!(active||invalid||!$('link').dataset.url||s.state==='occupied'||s.state==='missing');
@@ -295,7 +308,16 @@ async function operate(action){
 }
 async function syncStatus(){
  const next=await rpc('status');
- if(JSON.stringify(next)!==JSON.stringify(states)){states=next;tree();showState()}
+ if(JSON.stringify(next)!==JSON.stringify(states)){
+  states=next;tree();
+  if(app){
+   const opt=settings.get(app.id),st=stateOf(app);
+   if(opt&&!opt.manual&&st.state==='external'&&st.actual&&opt.port!==st.actual){
+    opt.port=st.actual;$('port').value=st.actual;preview()
+   }
+  }
+  showState()
+ }
 }
 async function refresh(force=false){
  const previous=rev,old=config;
@@ -479,7 +501,7 @@ for(const id of ['folder','ide'])$(id).onclick=run(()=>rpc(id,{id:app.id}));
 $('preset').onchange=()=>{drafts.set(selected,{preset:$('preset').value,values:{}});fields()};
 $('reset').onclick=()=>{drafts.set(selected,{preset:'',values:{}});$('preset').value='';fields()};
 for(const key of ['port','config','build'])$(key).oninput=()=>{
- settings.set(app.id,{port:Number($('port').value),config:$('config').value,build:$('build').checked});preview()
+ settings.set(app.id,{manual:true,port:Number($('port').value),config:$('config').value,build:$('build').checked});preview()
 };
 $('externalStop').onclick=run(async()=>{
  const id=app.id;

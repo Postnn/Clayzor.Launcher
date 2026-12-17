@@ -129,3 +129,7 @@ textarea{width:100%;height:46vh;font:13px/1.5 Consolas,monospace;resize:vertical
 article button,.tools button,#content>.actions button{min-width:max-content}
 #hint{flex:1 1 165px}
 @media(max-width:730px){.project{gap:4px}.project .actions{margin-left:auto}.project button{font-size:12px}.project button svg{display:none}}
+
+#instances{margin-top:8px;display:grid;gap:6px}
+#instances button{min-width:0;justify-content:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;color:var(--muted)}
+#instances button.active{background:var(--wash);color:var(--primary)}

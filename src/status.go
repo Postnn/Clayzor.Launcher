@@ -14,18 +14,21 @@ import (
 )
 
 type Status struct {
-	ID      string `json:"id"`
-	Title   string `json:"title"`
-	State   string `json:"state"`
-	PID     int    `json:"pid,omitempty"`
-	Started string `json:"started,omitempty"`
-	Port    int    `json:"port"`
-	Actual  int    `json:"actual,omitempty"`
-	Owned   bool   `json:"owned"`
-	Build   string `json:"configuration,omitempty"`
-	Fresh   string `json:"freshness,omitempty"`
-	Note    string `json:"note,omitempty"`
-	Busy    string `json:"busy,omitempty"`
+	Instances []Instance `json:"instances,omitempty"`
+	Source    string     `json:"source,omitempty"`
+	Directory string     `json:"directory,omitempty"`
+	ID        string     `json:"id"`
+	Title     string     `json:"title"`
+	State     string     `json:"state"`
+	PID       int        `json:"pid,omitempty"`
+	Started   string     `json:"started,omitempty"`
+	Port      int        `json:"port"`
+	Actual    int        `json:"actual,omitempty"`
+	Owned     bool       `json:"owned"`
+	Build     string     `json:"configuration,omitempty"`
+	Fresh     string     `json:"freshness,omitempty"`
+	Note      string     `json:"note,omitempty"`
+	Busy      string     `json:"busy,omitempty"`
 }
 
 var processInfo = syscall.NewLazyDLL("ntdll.dll").NewProc("NtQueryInformationProcess")
@@ -154,6 +157,7 @@ func (m *Manager) statuses() ([]Status, error) {
 		s := Status{ID: a.ID, Title: a.Title, State: "stopped", Port: a.Port, Busy: busy[lower(a.ID)]}
 		project, err := projectFile(m.root, a)
 		run, own := runs[a.ID]
+		s.Instances = additionalInstances(m.root, a, ports, procs, run.Child.PID)
 		switch {
 		case own:
 			s.State = "starting"
@@ -179,6 +183,15 @@ func (m *Manager) statuses() ([]Status, error) {
 			if !maps.Equal(urls, run.URLs) || a.Port != s.Actual {
 				s.Note = "Фактические настройки отличаются от реестра"
 			}
+		case len(s.Instances) > 0:
+			inst := s.Instances[0]
+			s.State = "external"
+			s.Fresh = "unknown"
+			s.PID = inst.PID
+			s.Actual = inst.Port
+			s.Started = inst.Started
+			s.Source = inst.Source
+			s.Directory = inst.Directory
 		case err != nil:
 			s.State = "missing"
 			s.Note = err.Error()

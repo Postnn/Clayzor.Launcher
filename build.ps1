@@ -1,5 +1,5 @@
 #requires -Version 7.0
-param([ValidatePattern('^[a-zA-Z0-9._-]+$')][string]$Version = '1.0.0')
+param([ValidatePattern('^[a-zA-Z0-9._-]+$')][string]$Version = '1.0.1')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $go = (Get-Command go.exe -ErrorAction SilentlyContinue).Source
