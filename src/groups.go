@@ -121,6 +121,17 @@ func (m *Manager) batch(ctx context.Context, c command) (Plan, error) {
 			req.Port = 0
 		}
 		st := current[lower(app.ID)]
+		if req.Action == "start" && req.Port != 0 && req.Port != st.Actual {
+			for _, inst := range st.Instances {
+				if inst.Port == req.Port {
+					st.State = "external"
+					st.Actual = inst.Port
+					st.PID = inst.PID
+					st.Owned = false
+					break
+				}
+			}
+		}
 		step := Step{ID: app.ID, Action: req.Action, State: "pending", Port: app.Port}
 		if req.Port > 0 {
 			step.Port = req.Port
@@ -138,6 +149,11 @@ func (m *Manager) batch(ctx context.Context, c command) (Plan, error) {
 			case stopping && !st.Owned:
 				step.State = "skipped"
 			case req.Action == "start" && st.State == "external" && st.Actual > 0 && (req.Port == 0 || req.Port == st.Actual):
+				ports, e := listeners()
+				if e != nil || !ports.owner(st.Actual, st.PID) || checkPort(cfg, app, st.Actual) != nil {
+					step.Error = "Не подтверждён порт внешнего экземпляра"
+					break
+				}
 				step.State = "external"
 				step.Port = st.Actual
 				step.PID = st.PID

@@ -1479,6 +1479,10 @@
       "id": "Persons",
       "title": "Лица",
       "project": "src/Kesco.App.Web.Persons/Kesco.App.Web.Persons.csproj",
+      "instanceDirs": [
+        "../Clayzor-Persons/src/Kesco.App.Web.Persons",
+        "%TEMP%/Clayzor-Themes-F07/bin/Kesco.App.Web.Persons/release"
+      ],
       "port": 5024,
       "profile": "Development",
       "configuration": "Debug",

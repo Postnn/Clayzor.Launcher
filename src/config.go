@@ -28,6 +28,7 @@ type Config struct {
 	Groups []Group `json:"groups"`
 }
 type App struct {
+	InstanceDirs  []string  `json:"instanceDirs,omitempty"`
 	ID            string    `json:"id"`
 	Title         string    `json:"title"`
 	Project       string    `json:"project"`
@@ -234,6 +235,9 @@ func (c *Config) validate() error {
 	used[c.Server.Port] = "Launcher"
 	projects, ids, forms := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	for i, a := range c.Apps {
+		if err := validateDirs(a); err != nil {
+			return err
+		}
 		if !ident.MatchString(a.ID) || !filepath.IsLocal(a.ID) || strings.HasSuffix(a.ID, ".") || ids[lower(a.ID)] || strings.TrimSpace(a.Title) == "" || a.Forms == nil {
 			return fmt.Errorf("apps[%d]: проверьте уникальный id, title и forms", i)
 		}

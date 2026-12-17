@@ -87,7 +87,7 @@ export function editRegistry({original,base,root,rpc,done,close,selected,el}){
   if(node.forms){
    field('project','Путь к .csproj');field('port','Порт','number',true);field('profile','Профиль');field('configuration','Конфигурация');
    field('readyPath','Путь проверки');field('home','ID главной формы');
-   field('dependencies','Зависимости (JSON)','json');field('uriBindings','Привязки URI (JSON)','json')
+   field('instanceDirs','Дополнительные папки проекта или сборки (массив JSON)','json');field('dependencies','Зависимости (JSON)','json');field('uriBindings','Привязки URI (JSON)','json')
   }else if(current.kind==='group')field('apps','ID приложений (JSON)','json',true);
   else if(current.kind==='preset')field('values','Значения полей (JSON)','json',true);
   else if(node.path!=null){field('path','Маршрут');field('selector','Выбор (single или both)');field('aliases','Алиасы (JSON)','json')}
