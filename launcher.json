@@ -1690,6 +1690,63 @@
             }
           ],
           "selector": "single"
+        },
+        {
+          "id": "persons.dossier",
+          "title": "Досье лица",
+          "path": "/Dossier.aspx",
+          "aliases": [
+            "/Dossier",
+            "/Employee.aspx"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код лица",
+              "description": "Открыть досье по коду лица",
+              "min": 1
+            },
+            {
+              "key": "employeeid",
+              "type": "int",
+              "label": "Код сотрудника",
+              "description": "Приоритетный вход по сотруднику; несовместимый id отклоняется",
+              "min": 1
+            },
+            {
+              "key": "PersonMainMenu",
+              "type": "bool",
+              "label": "Главное меню",
+              "description": "false — вложенный просмотр без главного меню",
+              "default": true
+            },
+            {
+              "key": "hideoldver",
+              "type": "bool",
+              "label": "Скрыть прежнюю версию",
+              "description": "Сохраняется при переходе из Users",
+              "default": false
+            }
+          ],
+          "presets": [
+            {
+              "id": "person",
+              "title": "По коду лица",
+              "values": {
+                "id": 5
+              }
+            },
+            {
+              "id": "embedded",
+              "title": "Вложенный просмотр",
+              "values": {
+                "id": 5,
+                "PersonMainMenu": false,
+                "hideoldver": true
+              }
+            }
+          ]
         }
       ]
     },
