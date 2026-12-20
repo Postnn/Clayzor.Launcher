@@ -1747,6 +1747,34 @@
               }
             }
           ]
+        },
+        {
+          "id": "persons.card",
+          "title": "Период действия реквизитов",
+          "path": "/Card.aspx",
+          "aliases": [
+            "/Card",
+            "/Card/Index"
+          ],
+          "parameters": [
+            {
+              "key": "idclient",
+              "type": "int",
+              "label": "Код лица",
+              "description": "Лицо, для которого ищется свободный период без записи",
+              "min": 1,
+              "required": true
+            }
+          ],
+          "presets": [
+            {
+              "id": "person",
+              "title": "По коду лица",
+              "values": {
+                "idclient": 5
+              }
+            }
+          ]
         }
       ]
     },
