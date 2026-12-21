@@ -142,14 +142,8 @@ func makeIcon() uintptr {
 	var mask [128]byte
 	for y := 0; y < 32; y++ {
 		for x := 0; x < 32; x++ {
-			dx, dy := x-16, y-16
-			d := dx*dx + dy*dy
-			if d <= 244 {
-				pixels[y*32+x] = 0xff3265ee
-				if d > 35 && d < 117 && (dx < 0 || dy > 4 || dy < -4) {
-					pixels[y*32+x] = 0xffffffff
-				}
-			}
+			r, g, b, a := launcherMark.At(x, y).RGBA()
+			pixels[y*32+x] = (a>>8)<<24 | (r>>8)<<16 | (g>>8)<<8 | b>>8
 		}
 	}
 	r, _, _ := user32.NewProc("CreateIcon").Call(0, 32, 32, 1, 32, uintptr(unsafe.Pointer(&mask[0])), uintptr(unsafe.Pointer(&pixels[0])))
