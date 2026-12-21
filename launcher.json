@@ -2213,6 +2213,185 @@
       "dependencies": [],
       "uriBindings": [],
       "forms": []
+    },
+    {
+      "id": "Stores",
+      "title": "Справочник складов",
+      "project": "src/Kesco.App.Web.Stores/Kesco.App.Web.Stores.csproj",
+      "port": 5026,
+      "profile": "Development",
+      "configuration": "Debug",
+      "forms": [
+        {
+          "id": "stores.search",
+          "title": "Справочник складов",
+          "path": "/Search.aspx",
+          "aliases": [
+            "/",
+            "/Search"
+          ],
+          "parameters": [
+            {
+              "key": "Search",
+              "type": "string",
+              "label": "Поиск",
+              "description": "Фрагмент названия, IBAN, филиала, примечания или код"
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "min": 0,
+              "description": "Контекст вызова, без восстановления настроек на этом этапе"
+            },
+            {
+              "key": "StoreExcept",
+              "type": "ids",
+              "label": "Исключить склады",
+              "description": "Коды через запятую, объединяются с StoreSrchExceptions"
+            },
+            {
+              "key": "StoreSrchExceptions",
+              "type": "ids",
+              "label": "Исключения поиска",
+              "description": "Коды исключённых складов из нового формата"
+            },
+            {
+              "key": "StoreKindType",
+              "type": "int",
+              "label": "Группа типов",
+              "description": "Для −2 выбираются типы с кодом больше 20 и виртуальные склады"
+            },
+            {
+              "key": "StoreType",
+              "type": "string",
+              "label": "Типы складов",
+              "description": "Коды через запятую. Группа имеет приоритет"
+            }
+          ],
+          "presets": [
+            {
+              "id": "code",
+              "title": "Поиск по коду",
+              "values": {
+                "Search": "1"
+              }
+            },
+            {
+              "id": "except",
+              "title": "С исключениями",
+              "values": {
+                "StoreExcept": [
+                  41
+                ],
+                "StoreSrchExceptions": [
+                  42
+                ]
+              }
+            },
+            {
+              "id": "warehouses",
+              "title": "Склады и виртуальные записи",
+              "values": {
+                "StoreKindType": -2
+              }
+            }
+          ]
+        },
+        {
+          "id": "stores.routes",
+          "title": "Маршруты в разработке",
+          "children": [
+            {
+              "id": "stores.card",
+              "title": "Карточка склада (только вход)",
+              "path": "/Store.aspx",
+              "aliases": [
+                "/Store"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "label": "Код склада",
+                  "type": "int",
+                  "min": 1,
+                  "description": "Проверка входного кода, без операций с данными"
+                }
+              ],
+              "presets": [
+                {
+                  "id": "entry",
+                  "title": "Проверка маршрута",
+                  "values": {
+                    "id": 7
+                  }
+                }
+              ]
+            },
+            {
+              "id": "stores.order",
+              "title": "Порядок складов в отчёте (только вход)",
+              "path": "/StoreOrder.aspx",
+              "aliases": [
+                "/StoreOrder"
+              ],
+              "parameters": [
+                {
+                  "key": "id",
+                  "label": "Код отчёта",
+                  "type": "int",
+                  "min": 1,
+                  "description": "Проверка входного кода, без операций с данными"
+                }
+              ],
+              "presets": [
+                {
+                  "id": "entry",
+                  "title": "Проверка маршрута",
+                  "values": {
+                    "id": 3
+                  }
+                }
+              ]
+            },
+            {
+              "id": "stores.person",
+              "title": "Реквизиты лица (только вход)",
+              "path": "/StorePerson.aspx",
+              "aliases": [
+                "/StorePerson"
+              ],
+              "parameters": [
+                {
+                  "key": "personId",
+                  "label": "Код лица",
+                  "type": "int",
+                  "min": 1,
+                  "description": "Проверка входного кода, без операций с данными"
+                }
+              ],
+              "presets": [
+                {
+                  "id": "entry",
+                  "title": "Проверка маршрута",
+                  "values": {
+                    "personId": 7
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "home": "stores.search",
+      "readyPath": "/Search.aspx",
+      "uriBindings": [
+        {
+          "key": "URI_user_search",
+          "app": "Users",
+          "path": "/search"
+        }
+      ]
     }
   ],
   "groups": [
