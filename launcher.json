@@ -589,6 +589,12 @@
                   "type": "int",
                   "label": "Код клиента",
                   "description": "Код клиента · CLID"
+                },
+                {
+                  "key": "returnFormat",
+                  "type": "string",
+                  "label": "Формат",
+                  "description": "items — коды с полными подписями"
                 }
               ],
               "presets": [
@@ -604,6 +610,22 @@
                   "title": "Множественный выбор",
                   "values": {
                     "return": "2"
+                  }
+                },
+                {
+                  "id": "items1",
+                  "title": "Один узел с подписью",
+                  "values": {
+                    "return": "1",
+                    "returnFormat": "items"
+                  }
+                },
+                {
+                  "id": "items2",
+                  "title": "Несколько узлов с подписями",
+                  "values": {
+                    "return": "2",
+                    "returnFormat": "items"
                   }
                 }
               ],
@@ -874,7 +896,7 @@
               "key": "return",
               "type": "string",
               "label": "Режим возврата",
-              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+              "description": "1 — один узел, 2 — несколько узлов"
             },
             {
               "key": "workplace",
@@ -893,6 +915,18 @@
               "type": "string",
               "label": "Фильтр по названию",
               "description": "Фильтр по названию · search"
+            },
+            {
+              "key": "returnFormat",
+              "type": "string",
+              "label": "Формат",
+              "description": "items — коды с полными подписями"
+            },
+            {
+              "key": "selectedids",
+              "type": "ids",
+              "label": "Отмеченные узлы",
+              "description": "Предвыбор для режима 2"
             }
           ],
           "presets": [
@@ -902,9 +936,25 @@
               "values": {
                 "return": "1"
               }
+            },
+            {
+              "id": "items1",
+              "title": "Один узел с подписью",
+              "values": {
+                "return": "1",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "items2",
+              "title": "Несколько узлов с подписями",
+              "values": {
+                "return": "2",
+                "returnFormat": "items"
+              }
             }
           ],
-          "selector": "single"
+          "selector": "both"
         },
         {
           "id": "locations.location",
@@ -1301,7 +1351,7 @@
               "key": "return",
               "type": "string",
               "label": "Режим возврата",
-              "description": "1 — один элемент, 2 — несколько, если форма поддерживает режим"
+              "description": "1 — один узел, 2 — несколько узлов"
             },
             {
               "key": "_resourceRoot",
@@ -1314,6 +1364,18 @@
               "type": "ids",
               "label": "Ограничение организаций",
               "description": "Ограничение организаций · _orgList"
+            },
+            {
+              "key": "returnFormat",
+              "type": "string",
+              "label": "Формат",
+              "description": "items — коды с полными подписями"
+            },
+            {
+              "key": "selectedids",
+              "type": "ids",
+              "label": "Отмеченные узлы",
+              "description": "Предвыбор для режима 2"
             }
           ],
           "presets": [
@@ -1323,9 +1385,25 @@
               "values": {
                 "return": "1"
               }
+            },
+            {
+              "id": "items1",
+              "title": "Один узел с подписью",
+              "values": {
+                "return": "1",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "items2",
+              "title": "Несколько узлов с подписями",
+              "values": {
+                "return": "2",
+                "returnFormat": "items"
+              }
             }
           ],
-          "selector": "single"
+          "selector": "both"
         },
         {
           "id": "resources.card",
@@ -2390,8 +2468,110 @@
           "key": "URI_user_search",
           "app": "Users",
           "path": "/search"
+        },
+        {
+          "key": "URI_residences_search",
+          "app": "Residences",
+          "path": "/Search.aspx"
         }
       ]
+    },
+    {
+      "id": "Residences",
+      "title": "Справочник мест хранения",
+      "project": "src/Kesco.App.Web.Residences/Kesco.App.Web.Residences.csproj",
+      "port": 5027,
+      "profile": "Development",
+      "configuration": "Debug",
+      "forms": [
+        {
+          "id": "residences.home",
+          "title": "Справочник мест хранения",
+          "path": "/Search.aspx",
+          "aliases": [
+            "/",
+            "/Search"
+          ],
+          "selector": "both",
+          "parameters": [
+            {
+              "key": "clid",
+              "type": "int",
+              "min": 0,
+              "label": "Клиент",
+              "description": "Контекст настроек дерева"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Выбор",
+              "description": "1 — один, 2 — несколько с исключением родственных, 3 — независимые отметки старого клиента"
+            },
+            {
+              "key": "returnFormat",
+              "type": "string",
+              "label": "Формат",
+              "description": "items — идентификаторы с полными подписями для Clayzor"
+            },
+            {
+              "key": "selectedid",
+              "type": "ids",
+              "label": "Отмеченные места",
+              "description": "Начальные коды через запятую"
+            },
+            {
+              "key": "ResidenceTreeTempl",
+              "type": "ids",
+              "label": "Раскрытые ветви",
+              "description": "Коды ветвей для восстановления"
+            },
+            {
+              "key": "residencesrchmode",
+              "type": "string",
+              "label": "Режим V3",
+              "description": "Совместимость со значениями 1 и true"
+            },
+            {
+              "key": "search",
+              "type": "string",
+              "label": "Поиск",
+              "description": "Начальный текст быстрого поиска Clayzor"
+            }
+          ],
+          "presets": [
+            {
+              "id": "browse",
+              "title": "Просмотр",
+              "values": {}
+            },
+            {
+              "id": "single",
+              "title": "Одно место с подписью",
+              "values": {
+                "return": "1",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "multi",
+              "title": "Несколько мест с подписями",
+              "values": {
+                "return": "2",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "independent",
+              "title": "Независимые отметки V3",
+              "values": {
+                "return": "3"
+              }
+            }
+          ]
+        }
+      ],
+      "readyPath": "/Search.aspx",
+      "home": "residences.home"
     }
   ],
   "groups": [
