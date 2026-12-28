@@ -2781,6 +2781,98 @@
       ],
       "home": "bprojects.home",
       "readyPath": "/Search.aspx"
+    },
+    {
+      "id": "DocsVacation",
+      "title": "Заявление на отпуск",
+      "project": "src/Kesco.App.Web.Docs.Vacation/Kesco.App.Web.Docs.Vacation.csproj",
+      "port": 5029,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/Holiday.aspx",
+      "home": "docs.vacation.holiday",
+      "uriBindings": [
+        {
+          "key": "URI_user_form",
+          "app": "Users",
+          "path": "/user"
+        },
+        {
+          "key": "URI_user_search",
+          "app": "Users",
+          "path": "/search"
+        },
+        {
+          "key": "URI_person_form",
+          "app": "Persons",
+          "path": "/Dossier.aspx"
+        },
+        {
+          "key": "URI_person_search",
+          "app": "Persons",
+          "path": "/Search"
+        }
+      ],
+      "forms": [
+        {
+          "id": "docs.vacation.holiday",
+          "title": "Заявление на отпуск",
+          "path": "/Holiday.aspx",
+          "aliases": [
+            "/"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Документ",
+              "description": "Код карточки. Для создания оставьте пустым или укажите 0. Замещения редактируются в форме заявления.",
+              "min": 0
+            },
+            {
+              "key": "prn",
+              "type": "string",
+              "label": "Печать",
+              "description": "yes открывает статическую печатную форму сохранённого заявления"
+            },
+            {
+              "key": "msg",
+              "type": "string",
+              "label": "Сообщения",
+              "description": "yes при печати добавляет сообщения, возвращённые базой"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Новое заявление",
+              "values": {
+                "id": 0
+              }
+            },
+            {
+              "id": "existing",
+              "title": "Существующее заявление по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            },
+            {
+              "id": "messages",
+              "title": "Печать с сообщениями по коду",
+              "values": {
+                "prn": "yes",
+                "msg": "yes"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "groups": [
