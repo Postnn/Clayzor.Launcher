@@ -1577,6 +1577,21 @@
           "key": "URI_theme_search",
           "app": "Themes",
           "path": "/search"
+        },
+        {
+          "key": "URI_bproject_search",
+          "app": "BProjects",
+          "path": "/Search.aspx"
+        },
+        {
+          "key": "URI_bproject_form",
+          "app": "BProjects",
+          "path": "/BProject.aspx"
+        },
+        {
+          "key": "URI_bproject_srv",
+          "app": "BProjects",
+          "path": "/srv.asmx"
         }
       ],
       "forms": [
@@ -2572,6 +2587,200 @@
       ],
       "readyPath": "/Search.aspx",
       "home": "residences.home"
+    },
+    {
+      "id": "BProjects",
+      "title": "Справочник бизнес-проектов",
+      "project": "src/Kesco.App.Web.BProjects/Kesco.App.Web.BProjects.csproj",
+      "port": 5028,
+      "profile": "Development",
+      "configuration": "Debug",
+      "forms": [
+        {
+          "id": "bprojects.home",
+          "title": "Справочник бизнес-проектов",
+          "path": "/Search.aspx",
+          "aliases": [
+            "/",
+            "/Search"
+          ],
+          "selector": "both",
+          "parameters": [
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Клиент",
+              "description": "Контекст настроек"
+            },
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Проект",
+              "description": "Перейти к существующему проекту"
+            },
+            {
+              "key": "idloc",
+              "type": "int",
+              "label": "Код V4",
+              "description": "Запасной адрес узла"
+            },
+            {
+              "key": "rootids",
+              "type": "ids",
+              "label": "Корни",
+              "description": "Границы доступных поддеревьев"
+            },
+            {
+              "key": "root",
+              "type": "ids",
+              "label": "Корни V4",
+              "description": "Альтернативное имя rootids"
+            },
+            {
+              "key": "parent",
+              "type": "ids",
+              "label": "Область V4",
+              "description": "Запасное имя для корней поиска"
+            },
+            {
+              "key": "search",
+              "type": "string",
+              "label": "Поиск",
+              "description": "Начальный текст"
+            },
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Выбор",
+              "description": "1 — один, 2 — несколько"
+            },
+            {
+              "key": "returnFormat",
+              "type": "string",
+              "label": "Результат",
+              "description": "items — коды и названия, ids — только коды"
+            },
+            {
+              "key": "selectedids",
+              "type": "ids",
+              "label": "Предвыбор",
+              "description": "Начальные коды проектов через запятую"
+            },
+            {
+              "key": "selectedid",
+              "type": "ids",
+              "label": "Предвыбор Clayzor",
+              "description": "Совместимое имя вместо selectedids"
+            },
+            {
+              "key": "orgList",
+              "type": "ids",
+              "label": "Организации",
+              "description": "Ограничение по доступным организациям"
+            }
+          ],
+          "presets": [
+            {
+              "id": "browse",
+              "title": "Просмотр",
+              "values": {}
+            },
+            {
+              "id": "one",
+              "title": "Один проект",
+              "values": {
+                "return": "1",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "many",
+              "title": "Несколько проектов",
+              "values": {
+                "return": "2",
+                "returnFormat": "items"
+              }
+            },
+            {
+              "id": "codes",
+              "title": "Массив кодов ClaySelect",
+              "values": {
+                "return": "2",
+                "returnFormat": "ids"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bprojects.card",
+          "title": "Карточка бизнес-проекта",
+          "path": "/BProject.aspx",
+          "aliases": [
+            "/BProject"
+          ],
+          "parameters": [
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Клиент",
+              "description": "Контекст настроек"
+            },
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Проект",
+              "description": "Перейти к существующему проекту"
+            },
+            {
+              "key": "rootids",
+              "type": "ids",
+              "label": "Корни",
+              "description": "Границы доступных поддеревьев"
+            },
+            {
+              "key": "orgList",
+              "type": "ids",
+              "label": "Организации",
+              "description": "Ограничение по доступным организациям"
+            },
+            {
+              "key": "new",
+              "type": "string",
+              "label": "Создание",
+              "description": "1 — новый верхний проект"
+            },
+            {
+              "key": "parentId",
+              "type": "int",
+              "label": "Родитель",
+              "description": "Создать дочерний проект"
+            },
+            {
+              "key": "copyID",
+              "type": "int",
+              "label": "Копия",
+              "description": "Открыть копию проекта"
+            },
+            {
+              "key": "text",
+              "type": "string",
+              "label": "Название",
+              "description": "Начальное название при создании"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Новый проект",
+              "values": {
+                "new": "1"
+              }
+            }
+          ]
+        }
+      ],
+      "home": "bprojects.home",
+      "readyPath": "/Search.aspx"
     }
   ],
   "groups": [
