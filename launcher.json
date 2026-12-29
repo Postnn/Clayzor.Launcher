@@ -3381,6 +3381,26 @@
           "key": "URI_store_form",
           "app": "Stores",
           "path": "/Store.aspx"
+        },
+        {
+          "key": "URI_store_search",
+          "app": "Stores",
+          "path": "/Search.aspx"
+        },
+        {
+          "key": "URI_person_search",
+          "app": "Persons",
+          "path": "/Search"
+        },
+        {
+          "key": "URI_person_form",
+          "app": "Persons",
+          "path": "/Dossier.aspx"
+        },
+        {
+          "key": "URI_user_form",
+          "app": "Users",
+          "path": "/user"
         }
       ]
     }
