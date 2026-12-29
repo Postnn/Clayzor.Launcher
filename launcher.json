@@ -2989,10 +2989,7 @@
               "title": "Одиночный выбор items",
               "values": {
                 "return": "1",
-                "returnFormat": "items",
-                "mvc": "1",
-                "control": "budgetlines",
-                "callbackUrl": "http://localhost:5099/DialogResult.ashx"
+                "returnFormat": "items"
               }
             },
             {
@@ -3000,23 +2997,10 @@
               "title": "Иерархический выбор items",
               "values": {
                 "return": "2",
-                "returnFormat": "items",
-                "mvc": "1",
-                "control": "budgetlines",
-                "callbackUrl": "http://localhost:5099/DialogResult.ashx"
+                "returnFormat": "items"
               }
             },
-            {
-              "id": "independent-items",
-              "title": "Независимый выбор items",
-              "values": {
-                "return": "3",
-                "returnFormat": "items",
-                "mvc": "1",
-                "control": "budgetlines",
-                "callbackUrl": "http://localhost:5099/DialogResult.ashx"
-              }
-            },
+
             {
               "id": "legacy-single",
               "title": "Одиночный выбор V3",
