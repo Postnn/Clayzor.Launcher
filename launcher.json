@@ -2873,6 +2873,197 @@
           ]
         }
       ]
+    },
+    {
+      "id": "BudgetLines",
+      "title": "Справочник статей бюджета",
+      "project": "src/Kesco.App.Web.BudgetLines/Kesco.App.Web.BudgetLines.csproj",
+      "port": 5031,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/search.aspx",
+      "home": "budgetlines.home",
+      "uriBindings": [
+        {
+          "key": "URI_budgetline_search",
+          "app": "BudgetLines",
+          "path": "/search.aspx"
+        },
+        {
+          "key": "URI_budgetline_form",
+          "app": "BudgetLines",
+          "path": "/budgetline.aspx"
+        }
+      ],
+      "forms": [
+        {
+          "selector": "both",
+          "id": "budgetlines.home",
+          "title": "Справочник статей бюджета",
+          "path": "/search.aspx",
+          "aliases": [
+            "/",
+            "/Search"
+          ],
+          "parameters": [
+            {
+              "key": "return",
+              "type": "string",
+              "label": "Режим возврата",
+              "description": "1 — один узел, 2 — иерархический выбор, 3 — независимые отметки"
+            },
+            {
+              "key": "returnFormat",
+              "type": "enum",
+              "label": "Формат ответа",
+              "description": "items — массив value/label; без значения сохраняется формат V3",
+              "options": [
+                "items"
+              ]
+            },
+            {
+              "key": "selectedid",
+              "type": "ids",
+              "label": "Предвыбор",
+              "description": "Коды статей через запятую для режимов 2 и 3"
+            },
+            {
+              "key": "blineroot",
+              "type": "int",
+              "label": "Корень ветви",
+              "description": "Ограничение дерева одной ветвью, включая сам корень",
+              "min": 1
+            },
+            {
+              "key": "BLinesrchmode",
+              "type": "string",
+              "label": "Флаг V3",
+              "description": "true или 1 сохраняются для совместимости, не включают фильтр"
+            },
+            {
+              "key": "mvc",
+              "type": "enum",
+              "label": "Протокол возврата",
+              "description": "1 или 4 — адресный MVC-ответ через callbackUrl",
+              "options": [
+                "1",
+                "4"
+              ]
+            },
+            {
+              "key": "control",
+              "type": "string",
+              "label": "Контрол получателя",
+              "description": "Идентификатор поля, которому возвращается выбор"
+            },
+            {
+              "key": "callbackUrl",
+              "type": "string",
+              "label": "URL обработчика",
+              "description": "Адрес DialogResult.ashx получателя"
+            },
+            {
+              "key": "callbackKey",
+              "type": "string",
+              "label": "Ключ получателя",
+              "description": "Дополнительный ключ адресного возврата"
+            },
+            {
+              "key": "clid",
+              "type": "int",
+              "label": "Код клиента",
+              "description": "Контекст личных настроек дерева",
+              "min": 0
+            },
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Статья в дереве",
+              "description": "Открыть и раскрыть путь к статье",
+              "min": 1
+            }
+          ],
+          "presets": [
+            {
+              "id": "single-items",
+              "title": "Одиночный выбор items",
+              "values": {
+                "return": "1",
+                "returnFormat": "items",
+                "mvc": "1",
+                "control": "budgetlines",
+                "callbackUrl": "http://localhost:5099/DialogResult.ashx"
+              }
+            },
+            {
+              "id": "hierarchical-items",
+              "title": "Иерархический выбор items",
+              "values": {
+                "return": "2",
+                "returnFormat": "items",
+                "mvc": "1",
+                "control": "budgetlines",
+                "callbackUrl": "http://localhost:5099/DialogResult.ashx"
+              }
+            },
+            {
+              "id": "independent-items",
+              "title": "Независимый выбор items",
+              "values": {
+                "return": "3",
+                "returnFormat": "items",
+                "mvc": "1",
+                "control": "budgetlines",
+                "callbackUrl": "http://localhost:5099/DialogResult.ashx"
+              }
+            },
+            {
+              "id": "legacy-single",
+              "title": "Одиночный выбор V3",
+              "values": {
+                "return": "1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "budgetlines.card",
+          "title": "Статья бюджета",
+          "path": "/budgetline.aspx",
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код статьи",
+              "description": "0 — новая верхняя статья, положительный код — существующая",
+              "min": 0
+            },
+            {
+              "key": "parentId",
+              "type": "int",
+              "label": "Родитель",
+              "description": "Код родителя для новой дочерней статьи",
+              "min": 1
+            },
+            {
+              "key": "copyID",
+              "type": "int",
+              "label": "Исходная статья",
+              "description": "Копия одной карточки без потомков",
+              "min": 1
+            }
+          ],
+          "presets": [
+            {
+              "id": "new-root",
+              "title": "Новая верхняя статья",
+              "values": {
+                "id": 0
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "groups": [
