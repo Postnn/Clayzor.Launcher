@@ -2873,6 +2873,486 @@
           ]
         }
       ]
+    },
+    {
+      "id": "DocsSZ",
+      "title": "Служебные записки",
+      "project": "src/Kesco.App.Web.Docs.SZ/Kesco.App.Web.Docs.SZ.csproj",
+      "port": 5030,
+      "profile": "Development",
+      "configuration": "Debug",
+      "forms": [
+        {
+          "id": "docs.sz.master",
+          "title": "Мастер служебной записки",
+          "path": "/master.aspx",
+          "aliases": [
+            "/"
+          ],
+          "parameters": [
+            {
+              "key": "currentperson",
+              "type": "int",
+              "min": 1,
+              "label": "Плательщик",
+              "description": "Код доступного плательщика"
+            }
+          ]
+        },
+        {
+          "id": "docs.sz.sz1",
+          "title": "Рублёвая оплата через банк РФ",
+          "path": "/sz1.aspx",
+          "parameters": [
+            {
+              "key": "id",
+              "label": "Документ",
+              "type": "int",
+              "min": 0,
+              "description": "0 для новой записки, положительный код для сохранённой"
+            },
+            {
+              "key": "currentperson",
+              "label": "Участник",
+              "type": "int",
+              "min": 0,
+              "description": "Код доступного плательщика"
+            },
+            {
+              "key": "DocId",
+              "label": "Основание",
+              "type": "int",
+              "min": 0,
+              "description": "Код документа-основания"
+            },
+            {
+              "key": "fieldId",
+              "label": "Поле связи",
+              "type": "int",
+              "min": 0,
+              "description": "Поле связи текущего типа"
+            },
+            {
+              "key": "contractId",
+              "label": "Договор",
+              "type": "int",
+              "min": 0,
+              "description": "Код договора для заполнения"
+            },
+            {
+              "key": "auto",
+              "label": "Автозаполнение",
+              "type": "int",
+              "min": 0,
+              "description": "1 при указанных договоре, основании и поле"
+            },
+            {
+              "key": "readonly",
+              "label": "Просмотр",
+              "type": "string",
+              "description": "yes для просмотра"
+            },
+            {
+              "key": "noSign",
+              "label": "Отключить подпись",
+              "type": "string",
+              "description": "1 скрывает возможность подписи"
+            },
+            {
+              "key": "prn",
+              "label": "Печать",
+              "type": "string",
+              "description": "yes для печати сохранённой СЗ"
+            },
+            {
+              "key": "msg",
+              "label": "Сообщения",
+              "type": "string",
+              "description": "yes для печати переписки"
+            },
+            {
+              "key": "tz",
+              "label": "Часовой пояс",
+              "type": "string",
+              "description": "Часовой пояс при печати"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Новая записка",
+              "values": {
+                "id": 0
+              }
+            },
+            {
+              "id": "existing",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs.sz.sz2",
+          "title": "Рублёвая оплата через иностранный банк",
+          "path": "/sz2.aspx",
+          "parameters": [
+            {
+              "key": "id",
+              "label": "Документ",
+              "type": "int",
+              "min": 0,
+              "description": "0 для новой записки, положительный код для сохранённой"
+            },
+            {
+              "key": "currentperson",
+              "label": "Участник",
+              "type": "int",
+              "min": 0,
+              "description": "Код доступного плательщика"
+            },
+            {
+              "key": "DocId",
+              "label": "Основание",
+              "type": "int",
+              "min": 0,
+              "description": "Код документа-основания"
+            },
+            {
+              "key": "fieldId",
+              "label": "Поле связи",
+              "type": "int",
+              "min": 0,
+              "description": "Поле связи текущего типа"
+            },
+            {
+              "key": "contractId",
+              "label": "Договор",
+              "type": "int",
+              "min": 0,
+              "description": "Код договора для заполнения"
+            },
+            {
+              "key": "auto",
+              "label": "Автозаполнение",
+              "type": "int",
+              "min": 0,
+              "description": "1 при указанных договоре, основании и поле"
+            },
+            {
+              "key": "readonly",
+              "label": "Просмотр",
+              "type": "string",
+              "description": "yes для просмотра"
+            },
+            {
+              "key": "noSign",
+              "label": "Отключить подпись",
+              "type": "string",
+              "description": "1 скрывает возможность подписи"
+            },
+            {
+              "key": "prn",
+              "label": "Печать",
+              "type": "string",
+              "description": "yes для печати сохранённой СЗ"
+            },
+            {
+              "key": "msg",
+              "label": "Сообщения",
+              "type": "string",
+              "description": "yes для печати переписки"
+            },
+            {
+              "key": "tz",
+              "label": "Часовой пояс",
+              "type": "string",
+              "description": "Часовой пояс при печати"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Новая записка",
+              "values": {
+                "id": 0
+              }
+            },
+            {
+              "id": "existing",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs.sz.sz3",
+          "title": "Валютная оплата",
+          "path": "/sz3.aspx",
+          "parameters": [
+            {
+              "key": "id",
+              "label": "Документ",
+              "type": "int",
+              "min": 0,
+              "description": "0 для новой записки, положительный код для сохранённой"
+            },
+            {
+              "key": "currentperson",
+              "label": "Участник",
+              "type": "int",
+              "min": 0,
+              "description": "Код доступного плательщика"
+            },
+            {
+              "key": "DocId",
+              "label": "Основание",
+              "type": "int",
+              "min": 0,
+              "description": "Код документа-основания"
+            },
+            {
+              "key": "fieldId",
+              "label": "Поле связи",
+              "type": "int",
+              "min": 0,
+              "description": "Поле связи текущего типа"
+            },
+            {
+              "key": "contractId",
+              "label": "Договор",
+              "type": "int",
+              "min": 0,
+              "description": "Код договора для заполнения"
+            },
+            {
+              "key": "auto",
+              "label": "Автозаполнение",
+              "type": "int",
+              "min": 0,
+              "description": "1 при указанных договоре, основании и поле"
+            },
+            {
+              "key": "readonly",
+              "label": "Просмотр",
+              "type": "string",
+              "description": "yes для просмотра"
+            },
+            {
+              "key": "noSign",
+              "label": "Отключить подпись",
+              "type": "string",
+              "description": "1 скрывает возможность подписи"
+            },
+            {
+              "key": "prn",
+              "label": "Печать",
+              "type": "string",
+              "description": "yes для печати сохранённой СЗ"
+            },
+            {
+              "key": "msg",
+              "label": "Сообщения",
+              "type": "string",
+              "description": "yes для печати переписки"
+            },
+            {
+              "key": "tz",
+              "label": "Часовой пояс",
+              "type": "string",
+              "description": "Часовой пояс при печати"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Новая записка",
+              "values": {
+                "id": 0
+              }
+            },
+            {
+              "id": "existing",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs.sz.sz4",
+          "title": "Оплата налогов",
+          "path": "/sz4.aspx",
+          "parameters": [
+            {
+              "key": "id",
+              "label": "Документ",
+              "type": "int",
+              "min": 0,
+              "description": "0 для новой записки, положительный код для сохранённой"
+            },
+            {
+              "key": "currentperson",
+              "label": "Участник",
+              "type": "int",
+              "min": 0,
+              "description": "Код доступного плательщика"
+            },
+            {
+              "key": "parentID",
+              "label": "Копировать из",
+              "type": "int",
+              "min": 0,
+              "description": "Код налоговой СЗ для копирования"
+            },
+            {
+              "key": "readonly",
+              "label": "Просмотр",
+              "type": "string",
+              "description": "yes для просмотра"
+            },
+            {
+              "key": "noSign",
+              "label": "Отключить подпись",
+              "type": "string",
+              "description": "1 скрывает возможность подписи"
+            },
+            {
+              "key": "prn",
+              "label": "Печать",
+              "type": "string",
+              "description": "yes для печати сохранённой СЗ"
+            },
+            {
+              "key": "msg",
+              "label": "Сообщения",
+              "type": "string",
+              "description": "yes для печати переписки"
+            },
+            {
+              "key": "tz",
+              "label": "Часовой пояс",
+              "type": "string",
+              "description": "Часовой пояс при печати"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Новая записка",
+              "values": {
+                "id": 0
+              }
+            },
+            {
+              "id": "existing",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs.sz.sz5",
+          "title": "Страховые взносы",
+          "path": "/sz5.aspx",
+          "parameters": [
+            {
+              "key": "id",
+              "label": "Документ",
+              "type": "int",
+              "min": 0,
+              "description": "0 для новой записки, положительный код для сохранённой"
+            },
+            {
+              "key": "currentperson",
+              "label": "Участник",
+              "type": "int",
+              "min": 0,
+              "description": "Код доступного плательщика"
+            },
+            {
+              "key": "readonly",
+              "label": "Просмотр",
+              "type": "string",
+              "description": "yes для просмотра"
+            },
+            {
+              "key": "noSign",
+              "label": "Отключить подпись",
+              "type": "string",
+              "description": "1 скрывает возможность подписи"
+            },
+            {
+              "key": "prn",
+              "label": "Печать",
+              "type": "string",
+              "description": "yes для печати сохранённой СЗ"
+            },
+            {
+              "key": "msg",
+              "label": "Сообщения",
+              "type": "string",
+              "description": "yes для печати переписки"
+            },
+            {
+              "key": "tz",
+              "label": "Часовой пояс",
+              "type": "string",
+              "description": "Часовой пояс при печати"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Новая записка",
+              "values": {
+                "id": 0
+              }
+            },
+            {
+              "id": "existing",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            }
+          ]
+        }
+      ],
+      "readyPath": "/master.aspx",
+      "home": "docs.sz.master"
     }
   ],
   "groups": [
