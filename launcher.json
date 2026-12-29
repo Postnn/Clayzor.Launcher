@@ -3352,7 +3352,14 @@
         }
       ],
       "readyPath": "/master.aspx",
-      "home": "docs.sz.master"
+      "home": "docs.sz.master",
+      "uriBindings": [
+        {
+          "key": "URI_store_form",
+          "app": "Stores",
+          "path": "/Store.aspx"
+        }
+      ]
     }
   ],
   "groups": [
