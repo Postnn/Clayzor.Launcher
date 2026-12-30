@@ -4115,7 +4115,7 @@
         {
           "id": "docs.payments.bc.day",
           "title": "Банк-клиент · журнал за день",
-          "path": "/BC/",
+          "path": "/BC",
           "parameters": [],
           "presets": []
         }
