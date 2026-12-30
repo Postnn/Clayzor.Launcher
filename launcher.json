@@ -3401,6 +3401,11 @@
           "key": "URI_user_form",
           "app": "Users",
           "path": "/user"
+        },
+        {
+          "key": "URI_budgetline_search",
+          "app": "BudgetLines",
+          "path": "/search.aspx"
         }
       ]
     },
