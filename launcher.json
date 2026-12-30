@@ -3583,6 +3583,543 @@
           ]
         }
       ]
+    },
+    {
+      "id": "DocsPayments",
+      "title": "Платёжные документы",
+      "project": "src/Kesco.App.Web.Docs.Payments/Kesco.App.Web.Docs.Payments.csproj",
+      "port": 5032,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/f2066.aspx",
+      "home": "docs.payments.f2066",
+      "forms": [
+        {
+          "id": "docs.payments.home",
+          "title": "Платёжные документы",
+          "path": "/"
+        },
+        {
+          "id": "docs.payments.f2066",
+          "title": "Платёжное поручение",
+          "path": "/f2066.aspx",
+          "parameters": [
+            {
+              "key": "Id",
+              "type": "int",
+              "label": "Архивный документ",
+              "description": "Код сохранённой карточки. Оставьте пустым при создании.",
+              "min": 1
+            },
+            {
+              "key": "parentid",
+              "type": "int",
+              "label": "Копировать из",
+              "description": "Копировать из",
+              "min": 1
+            },
+            {
+              "key": "currentperson",
+              "type": "int",
+              "label": "Участник",
+              "description": "Участник",
+              "min": 1
+            },
+            {
+              "key": "docdir",
+              "type": "string",
+              "label": "Направление in или out",
+              "description": "Направление in или out"
+            },
+            {
+              "key": "bcid",
+              "type": "int",
+              "label": "Запись обмена БК",
+              "description": "Ключ строки обмена, не код банка.",
+              "min": 1
+            },
+            {
+              "key": "readonly",
+              "type": "string",
+              "label": "Просмотр yes",
+              "description": "Просмотр yes"
+            },
+            {
+              "key": "noSign",
+              "type": "string",
+              "label": "Отключить подпись",
+              "description": "Отключить подпись"
+            },
+            {
+              "key": "prn",
+              "type": "string",
+              "label": "Печать yes",
+              "description": "Печать yes"
+            },
+            {
+              "key": "msg",
+              "type": "string",
+              "label": "Переписка yes",
+              "description": "Переписка yes"
+            },
+            {
+              "key": "docid",
+              "type": "int",
+              "label": "Служебная записка",
+              "description": "Задайте код доступной записки.",
+              "min": 1
+            },
+            {
+              "key": "fieldId",
+              "type": "int",
+              "label": "Поле привязки",
+              "description": "Для привязки дополнительно укажите Id и docid.",
+              "min": 1
+            },
+            {
+              "key": "part",
+              "type": "int",
+              "label": "Часть СЗ5 (0–11)",
+              "description": "Нумерация с нуля, только для СЗ5.",
+              "min": 0
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Создать",
+              "values": {}
+            },
+            {
+              "id": "open",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            },
+            {
+              "id": "bank",
+              "title": "Из журнала БК",
+              "values": {}
+            },
+            {
+              "id": "memo",
+              "title": "Создать из СЗ",
+              "values": {}
+            },
+            {
+              "id": "link",
+              "title": "Связать существующий",
+              "values": {
+                "fieldId": 50
+              }
+            },
+            {
+              "id": "part",
+              "title": "Первая часть СЗ5",
+              "values": {
+                "part": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs.payments.f2259",
+          "title": "SWIFT",
+          "path": "/f2259.aspx",
+          "parameters": [
+            {
+              "key": "Id",
+              "type": "int",
+              "label": "Архивный документ",
+              "description": "Код сохранённой карточки. Оставьте пустым при создании.",
+              "min": 1
+            },
+            {
+              "key": "parentid",
+              "type": "int",
+              "label": "Копировать из",
+              "description": "Копировать из",
+              "min": 1
+            },
+            {
+              "key": "currentperson",
+              "type": "int",
+              "label": "Участник",
+              "description": "Участник",
+              "min": 1
+            },
+            {
+              "key": "docdir",
+              "type": "string",
+              "label": "Направление in или out",
+              "description": "Направление in или out"
+            },
+            {
+              "key": "bcid",
+              "type": "int",
+              "label": "Запись обмена БК",
+              "description": "Ключ строки обмена, не код банка.",
+              "min": 1
+            },
+            {
+              "key": "readonly",
+              "type": "string",
+              "label": "Просмотр yes",
+              "description": "Просмотр yes"
+            },
+            {
+              "key": "noSign",
+              "type": "string",
+              "label": "Отключить подпись",
+              "description": "Отключить подпись"
+            },
+            {
+              "key": "prn",
+              "type": "string",
+              "label": "Печать yes",
+              "description": "Печать yes"
+            },
+            {
+              "key": "msg",
+              "type": "string",
+              "label": "Переписка yes",
+              "description": "Переписка yes"
+            },
+            {
+              "key": "docid",
+              "type": "int",
+              "label": "Служебная записка",
+              "description": "Задайте код доступной записки.",
+              "min": 1
+            },
+            {
+              "key": "fieldId",
+              "type": "int",
+              "label": "Поле привязки",
+              "description": "Для привязки дополнительно укажите Id и docid.",
+              "min": 1
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Создать",
+              "values": {}
+            },
+            {
+              "id": "open",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            },
+            {
+              "id": "bank",
+              "title": "Из журнала БК",
+              "values": {}
+            },
+            {
+              "id": "memo",
+              "title": "Создать из СЗ",
+              "values": {}
+            },
+            {
+              "id": "link",
+              "title": "Связать существующий",
+              "values": {
+                "fieldId": 492
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs.payments.f2339",
+          "title": "Мемориальный ордер",
+          "path": "/f2339.aspx",
+          "parameters": [
+            {
+              "key": "Id",
+              "type": "int",
+              "label": "Архивный документ",
+              "description": "Код сохранённой карточки. Оставьте пустым при создании.",
+              "min": 1
+            },
+            {
+              "key": "parentid",
+              "type": "int",
+              "label": "Копировать из",
+              "description": "Копировать из",
+              "min": 1
+            },
+            {
+              "key": "currentperson",
+              "type": "int",
+              "label": "Участник",
+              "description": "Участник",
+              "min": 1
+            },
+            {
+              "key": "docdir",
+              "type": "string",
+              "label": "Направление in или out",
+              "description": "Направление in или out"
+            },
+            {
+              "key": "bcid",
+              "type": "int",
+              "label": "Запись обмена БК",
+              "description": "Ключ строки обмена, не код банка.",
+              "min": 1
+            },
+            {
+              "key": "readonly",
+              "type": "string",
+              "label": "Просмотр yes",
+              "description": "Просмотр yes"
+            },
+            {
+              "key": "noSign",
+              "type": "string",
+              "label": "Отключить подпись",
+              "description": "Отключить подпись"
+            },
+            {
+              "key": "prn",
+              "type": "string",
+              "label": "Печать yes",
+              "description": "Печать yes"
+            },
+            {
+              "key": "msg",
+              "type": "string",
+              "label": "Переписка yes",
+              "description": "Переписка yes"
+            }
+          ],
+          "presets": [
+            {
+              "id": "new",
+              "title": "Создать",
+              "values": {}
+            },
+            {
+              "id": "open",
+              "title": "Открыть по коду",
+              "values": {}
+            },
+            {
+              "id": "print",
+              "title": "Печать по коду",
+              "values": {
+                "prn": "yes"
+              }
+            },
+            {
+              "id": "bank",
+              "title": "Из журнала БК",
+              "values": {}
+            }
+          ]
+        },
+        {
+          "id": "docs.payments.bc",
+          "title": "Банк-клиент",
+          "path": "/BC/default.aspx",
+          "parameters": [
+            {
+              "key": "orgid",
+              "type": "int",
+              "label": "Организация",
+              "min": 1,
+              "description": "Организация"
+            },
+            {
+              "key": "bcid",
+              "type": "int",
+              "label": "Банк-клиент",
+              "min": 1,
+              "description": "Ключ строки обмена, не код банка."
+            }
+          ],
+          "presets": [
+            {
+              "id": "today",
+              "title": "Журнал за день",
+              "values": {}
+            }
+          ]
+        },
+        {
+          "id": "docs.payments.bc.details",
+          "title": "Подробности обмена",
+          "path": "/BC/details.aspx",
+          "parameters": [
+            {
+              "key": "recid",
+              "type": "int",
+              "label": "Запись обмена",
+              "min": 1,
+              "description": "Запись обмена"
+            },
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Архивный документ",
+              "min": 1,
+              "description": "Архивный документ"
+            },
+            {
+              "key": "bcId",
+              "type": "int",
+              "label": "Банк-клиент",
+              "min": 1,
+              "description": "Банк-клиент"
+            }
+          ],
+          "presets": [
+            {
+              "id": "record",
+              "title": "По записи обмена",
+              "values": {}
+            },
+            {
+              "id": "document",
+              "title": "По архивному документу",
+              "values": {}
+            }
+          ]
+        },
+        {
+          "id": "docs.payments.bc.import",
+          "title": "Загрузка выписки",
+          "path": "/BC/Import/browse.aspx",
+          "parameters": [
+            {
+              "key": "orgid",
+              "type": "int",
+              "label": "Организация",
+              "min": 1,
+              "required": true,
+              "description": "Организация"
+            },
+            {
+              "key": "bcid",
+              "type": "int",
+              "label": "Банк-клиент",
+              "min": 1,
+              "required": true,
+              "description": "Ключ строки обмена, не код банка."
+            }
+          ],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.bc.help",
+          "title": "Справка по банк-клиенту",
+          "path": "/BC/Hlp/help.htm",
+          "parameters": [],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.vat",
+          "title": "Позиция НДС",
+          "path": "/Position.aspx",
+          "parameters": [
+            {
+              "key": "docid",
+              "type": "int",
+              "label": "Документ-владелец",
+              "min": 1,
+              "description": "Редактирование открывается только из живого редактора платежа. Прямой вход даёт путь к сохранённому документу.",
+              "required": true
+            },
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код позиции",
+              "min": 1,
+              "description": "Код позиции"
+            }
+          ],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.budget",
+          "title": "Позиция бюджета",
+          "path": "/BudgetPosition.aspx",
+          "parameters": [
+            {
+              "key": "docid",
+              "type": "int",
+              "label": "Документ-владелец",
+              "min": 1,
+              "description": "Редактирование открывается только из живого редактора платежа. Прямой вход даёт путь к сохранённому документу.",
+              "required": true
+            },
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код позиции",
+              "min": 1,
+              "description": "Код позиции"
+            }
+          ],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.bc.help.index",
+          "title": "Справка БК · Содержание",
+          "path": "/BC/Hlp/index.htm",
+          "parameters": [],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.bc.help.default",
+          "title": "Справка БК · Описание",
+          "path": "/BC/Hlp/default.htm",
+          "parameters": [],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.bc.help.intro",
+          "title": "Справка БК · Обмен",
+          "path": "/BC/Hlp/Contents/default.htm",
+          "parameters": [],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.bc.help.export",
+          "title": "Справка БК · Выгрузка",
+          "path": "/BC/Hlp/Contents/hlpExport.htm",
+          "parameters": [],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.bc.help.import",
+          "title": "Справка БК · Загрузка",
+          "path": "/BC/Hlp/Contents/hlpImport.htm",
+          "parameters": [],
+          "presets": []
+        },
+        {
+          "id": "docs.payments.bc.day",
+          "title": "Банк-клиент · журнал за день",
+          "path": "/BC/",
+          "parameters": [],
+          "presets": []
+        }
+      ]
     }
   ],
   "groups": [
