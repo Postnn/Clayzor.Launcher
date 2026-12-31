@@ -3048,6 +3048,83 @@
           ]
         }
       ]
+    },
+    {
+      "id": "Transactions",
+      "title": "Финансовые операции",
+      "project": "src/Kesco.App.Web.Transactions/Kesco.App.Web.Transactions.csproj",
+      "port": 5033,
+      "profile": "Development",
+      "configuration": "Debug",
+      "readyPath": "/search.aspx",
+      "home": "transactions.search",
+      "forms": [
+        {
+          "id": "transactions.search",
+          "title": "Поиск финансовых операций",
+          "path": "/search.aspx",
+          "aliases": [
+            "/",
+            "/Search"
+          ]
+        },
+        {
+          "id": "transactions.finop",
+          "title": "Финансовая операция",
+          "path": "/finop.aspx",
+          "aliases": [
+            "/FinOp"
+          ],
+          "parameters": [
+            {
+              "key": "id",
+              "type": "int",
+              "label": "Код операции",
+              "description": "Отсутствие ключа — создание; запись по GET не выполняется",
+              "required": false
+            },
+            {
+              "key": "docID",
+              "type": "int",
+              "label": "Документ-источник",
+              "description": "Совместимый вход docID",
+              "required": false
+            },
+            {
+              "key": "sourceDocID",
+              "type": "int",
+              "label": "Исходный документ",
+              "description": "Используется при отсутствии docID",
+              "required": false
+            },
+            {
+              "key": "docview",
+              "type": "enum",
+              "label": "Из документа",
+              "description": "Соответствует docview=yes",
+              "required": false,
+              "options": [
+                "yes"
+              ]
+            },
+            {
+              "key": "toolBar",
+              "type": "bool",
+              "label": "Скрыть меню",
+              "description": "Наличие ключа скрывает общее меню",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "transactions.extraction",
+          "title": "Выписка",
+          "path": "/extraction.aspx",
+          "aliases": [
+            "/Extraction"
+          ]
+        }
+      ]
     }
   ],
   "groups": [
