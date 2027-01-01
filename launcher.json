@@ -3058,6 +3058,11 @@
       "configuration": "Debug",
       "readyPath": "/search.aspx",
       "home": "transactions.search",
+      "uriBindings": [
+        { "key": "URI_person_search", "app": "Persons", "path": "/Search" },
+        { "key": "URI_store_search", "app": "Stores", "path": "/Search.aspx" },
+        { "key": "URI_bproject_search", "app": "BProjects", "path": "/Search.aspx" }
+      ],
       "forms": [
         {
           "id": "transactions.search",
